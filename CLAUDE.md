@@ -1,12 +1,12 @@
-# CLAUDE.md — Calendar NeverMiss
+# CLAUDE.md — Calendar NeverMiss Plus
 
-Home Assistant custom integration, domain `calendar_nevermiss` (`custom_components/calendar_nevermiss/`), built from the `ha-dev-environment` Copier template. No bundled client package, no Lovelace card.
+Home Assistant custom integration, domain `calendar_nevermiss_plus` (`custom_components/calendar_nevermiss_plus/`), built from the `ha-dev-environment` Copier template. No bundled client package, no Lovelace card.
 
 ## What it does
 
 A "notifier" is one config entry: one `calendar.*` entity, a list of recipients (HA `notify.*` services), reminder rules. It notifies the recipients of the calendar's events, with several reminders per event, a retry every minute, catch-up after an outage and a "could not be notified to you" notice when the start of an event was missed.
 
-The full design is in `docs/plan.md` (French, written by the owner). It is the source of the requirements; the architect turns it into `docs/architecture.md`. Where the plan says `calendar_notifier` (services, bus events), the domain is `calendar_nevermiss`: `calendar_nevermiss.run_now`, `calendar_nevermiss_sent`, etc.
+The full design is in `docs/plan.md` (French, written by the owner). It is the source of the requirements; the architect turns it into `docs/architecture.md`. Where the plan says `calendar_notifier` (services, bus events), the domain is `calendar_nevermiss_plus`: `calendar_nevermiss_plus.run_now`, `calendar_nevermiss_plus_sent`, etc.
 
 ## Convention: verified versus deduced
 
@@ -45,7 +45,7 @@ Any `calendar.*` entity, read with the `calendar.get_events` action (response da
 Use the project agents in `.claude/agents/`, one role each:
 
 1. `ha-architect` — design in `docs/` (never code).
-2. `ha-developer` — production code in `custom_components/calendar_nevermiss/`; keeps `scripts/lint src` green.
+2. `ha-developer` — production code in `custom_components/calendar_nevermiss_plus/`; keeps `scripts/lint src` green.
 3. `ha-test-writer` — tests, coverage gate `coverage_fail_under` (95).
 4. `ha-reviewer` — read-only review before each commit batch.
 
@@ -137,7 +137,7 @@ Pure logic (`planner`, `catchup`, `models`, `const`) must import nothing from `h
 
 - Owner requests (verbatim, in order): "Est-ce qu'il est possible de mettre un bouton pour tester une notification et envoyer un test." / "Il faut un bouton par rappel et pour un envoie le jour j ou a l'heure" / after being told that a Home Assistant form cannot hold a button per item: "Créons une spécifique".
 - Decided (main session, owner informed): a dedicated options page `test` ("Tester un rappel" / "Test a reminder") in the menu, between `texts` and `save`. A dropdown lists the reminders as currently set in the flow (saved or not) of the notified kinds, the start reminders under their box names, the missed notice when missed notices are on, and "Back to the menu, send nothing". The chosen reminder is rendered with the real render path and a fictitious event ("Événement de test" / "Test event") placed so that it is due now, and sent at once through the sender to the recipients (the missed notice also to the fallback recipients). Nothing is stored, the queue and the ledger are untouched, no bus event. A result menu lists the result per service and offers "Test another reminder" / "Back to the menu". Works without the coordinator (entry not loaded).
-- The `calendar_nevermiss.test_notification` action is unchanged for the user; it shares the send helper with the page. Spec: docs/architecture.md revision 16 (13.5, 18, 21, 22, 23.10); open points T-a to T-g.
+- The `calendar_nevermiss_plus.test_notification` action is unchanged for the user; it shares the send helper with the page. Spec: docs/architecture.md revision 16 (13.5, 18, 21, 22, 23.10); open points T-a to T-g.
 
 ## Owner decisions on hiding events and replacing words
 

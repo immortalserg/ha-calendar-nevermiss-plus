@@ -1,4 +1,4 @@
-"""The one-minute loop of the Calendar NeverMiss integration.
+"""The one-minute loop of the Calendar NeverMiss Plus integration.
 
 The coordinator reads the calendar, brings the queue in line with it, sends what is due and persists the result, once per
 minute and on demand. It calls the pure modules (``planner``, ``catchup``, ``templates``) for every decision and the two

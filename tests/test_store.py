@@ -9,16 +9,16 @@ import stat
 from typing import Any
 from unittest.mock import patch
 
-from custom_components.calendar_nevermiss import store as store_module
-from custom_components.calendar_nevermiss.const import SAVE_DELAY_S, Outcome
-from custom_components.calendar_nevermiss.models import (
+from custom_components.calendar_nevermiss_plus import store as store_module
+from custom_components.calendar_nevermiss_plus.const import SAVE_DELAY_S, Outcome
+from custom_components.calendar_nevermiss_plus.models import (
     ErrorInfo,
     LedgerEntry,
     NotifierState,
     PendingItem,
     SuccessInfo,
 )
-from custom_components.calendar_nevermiss.store import NeverMissStore, async_remove_store
+from custom_components.calendar_nevermiss_plus.store import NeverMissStore, async_remove_store
 from freezegun.api import FrozenDateTimeFactory
 import pytest
 from pytest_homeassistant.common import async_fire_time_changed
@@ -31,7 +31,7 @@ from homeassistant.helpers.storage import UnsupportedStorageVersionError
 from .helpers import TZ, make_event
 
 ENTRY_ID = "01ENTRYID"
-KEY = f"calendar_nevermiss.{ENTRY_ID}"
+KEY = f"calendar_nevermiss_plus.{ENTRY_ID}"
 NOW = datetime(2027, 3, 10, 12, 0, tzinfo=UTC)
 
 
@@ -168,7 +168,7 @@ async def test_async_remove_store_deletes_the_file_of_an_entry_only(
     hass: HomeAssistant, hass_storage: dict[str, Any]
 ) -> None:
     """The helper used when an entry is removed deletes its file and only its file."""
-    other = "calendar_nevermiss.OTHER"
+    other = "calendar_nevermiss_plus.OTHER"
     hass_storage[KEY] = _envelope(_state().to_dict())
     hass_storage[other] = {**_envelope(_state().to_dict()), "key": other}
 

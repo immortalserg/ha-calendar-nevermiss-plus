@@ -1,4 +1,4 @@
-"""Base class of the entities of the Calendar NeverMiss integration.
+"""Base class of the entities of the Calendar NeverMiss Plus integration.
 
 Every entity of a notifier belongs to one device (the notifier) and reads the snapshot that the coordinator builds after
 each pass. The entity names come from the translation keys, never from hard-coded strings.

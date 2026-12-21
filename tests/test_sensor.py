@@ -10,8 +10,8 @@ from datetime import datetime, timedelta
 from typing import Any
 from unittest.mock import patch
 
-from custom_components.calendar_nevermiss.const import ATTR_ITEMS_MAX, DOMAIN
-from custom_components.calendar_nevermiss.models import ErrorInfo, NotifierState, SuccessInfo
+from custom_components.calendar_nevermiss_plus.const import ATTR_ITEMS_MAX, DOMAIN
+from custom_components.calendar_nevermiss_plus.models import ErrorInfo, NotifierState, SuccessInfo
 from freezegun.api import FrozenDateTimeFactory
 
 from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN, EntityCategory
@@ -246,7 +246,7 @@ async def test_entities_are_unavailable_when_the_pass_fails_then_recover(
     _, coordinator = await setup_notifier(hass, freezer, T_EARLY)
     assert STATE_UNAVAILABLE not in _states(hass)
 
-    with patch("custom_components.calendar_nevermiss.coordinator.reconcile", side_effect=RuntimeError("boom")):
+    with patch("custom_components.calendar_nevermiss_plus.coordinator.reconcile", side_effect=RuntimeError("boom")):
         await coordinator.async_refresh()
         await hass.async_block_till_done()
 

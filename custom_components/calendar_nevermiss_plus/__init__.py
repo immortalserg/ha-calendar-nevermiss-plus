@@ -1,4 +1,4 @@
-"""The Calendar NeverMiss integration.
+"""The Calendar NeverMiss Plus integration.
 
 A notifier is one config entry: one calendar, its recipients and its reminder rules. Setting it up loads the default
 texts of the language of Home Assistant, the stored queue and the configuration, then starts the one-minute loop of the

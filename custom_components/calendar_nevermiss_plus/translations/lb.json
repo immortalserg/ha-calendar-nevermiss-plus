@@ -1,0 +1,363 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "E Rappel dobäisetzen",
+        "description": "Wielt de Kalenner an d’Empfänger. Déi aner Astellunge kënne méi spéit geännert ginn.",
+        "data": {
+          "calendar_entity": "Kalenner",
+          "recipients": "Empfänger",
+          "fallback_recipients": "Reserveempfänger",
+          "include_pattern": "Titelfilter"
+        },
+        "data_description": {
+          "calendar_entity": "Wielt de Kalenner. Ee Kalenner ka verschidde Profiller mat verschiddene Filteren hunn.",
+          "recipients": "Wielt d’notify-Entitéite fir d’Rappeller.",
+          "fallback_recipients": "Optional: Reserveempfänger ginn direkt bei engem feelgeschloene Rappel beim Ufank informéiert. Si däerfen net mat den Haaptempfänger iwwereneestëmmen.",
+          "include_pattern": "Optionalen regulären Ausdrock ouni Grouss- a Klengschreiwung. Nëmme passend Titele gi matgedeelt. Eidel: all Titelen. Iwwerlappend Profiller schécken onofhängeg."
+        }
+      }
+    },
+    "error": {
+      "no_recipients": "Wielt op d’mannst een Empfänger.",
+      "fallback_overlap": "„{service}“ ass gläichzäiteg Haapt- a Reserveempfänger.",
+      "invalid_include_pattern": "Gitt e gültege regulären Ausdrock mat maximal 200 Zeechen un."
+    },
+    "abort": {
+      "already_configured": "E Profil fir dëse Kalenner an dëse Filter gëtt et schonn.",
+      "no_notify_entities": "Et gëtt keng notify-Entitéit. Riicht eng Notifikatiounsintegratioun an, zum Beispill d’Handy-App."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Astellunge vum Rappelprofil",
+        "description": "Wielt eng Säit. Gülteg Ännerunge féieren zeréck an de Menü. Den Test benotzt déi aktuell Wäerter. Eréischt Späicheren iwwerhëlt d’Ännerungen.",
+        "menu_options": {
+          "general": "Allgemeng",
+          "reminders": "Rappeller – Evenementer mat Auerzäit",
+          "all_day": "Rappeller – Ganzdeegsevenementer",
+          "hide": "Evenementer verstoppen",
+          "replace": "Wierder ersetzen",
+          "texts": "Texter",
+          "test": "E Rappel testen",
+          "save": "Späicheren"
+        }
+      },
+      "general": {
+        "title": "Allgemeng",
+        "description": "Empfänger, Dauer vun de Widderhuelungen a Gruppéiere vun de Messagen.",
+        "data": {
+          "recipients": "Empfänger",
+          "fallback_recipients": "Reserveempfänger",
+          "expiry_minutes": "Gëltegkeetsdauer",
+          "missed_enabled": "Hiweiser op verpassten Evenementer",
+          "missed_expiry_minutes": "Gëltegkeet vum Hiweis",
+          "group": "Messagë gruppéieren"
+        },
+        "data_description": {
+          "recipients": "Wielt notify-Entitéiten. Gespäichert Empfänger bleiwen ausgewielt, och wa se temporär net disponibel sinn.",
+          "fallback_recipients": "Optional: Reserveempfänger ginn direkt bei engem feelgeschloene Rappel beim Ufank informéiert. Si däerfen net mat den Haaptempfänger iwwereneestëmmen.",
+          "expiry_minutes": "Dauer vun de Versich all Minutt: 6min bis 7d, z. B. 15min oder 2h. Eng Eenheet ass néideg.",
+          "missed_enabled": "E Hiweis schécken, wann de Rappel beim Ufank net ukënnt. Fir all aktiven Typ ass e Rappel beim Ufank oder um Dag néideg. Beim Ausschalte ginn déi ausstoend Hiweiser geläscht.",
+          "missed_expiry_minutes": "Dauer vun de Versich vum Hiweis, z. B. 12h oder 1d.",
+          "group": "Rappeller vu verschiddenen Evenementer an engem Message pro Empfänger gruppéieren."
+        }
+      },
+      "reminders": {
+        "title": "Rappeller – Evenementer mat Auerzäit",
+        "description": "Wielt Modus a Rappeller. Negativen Ofstand virum Ufank, positiven dono. Eenheeten d/j, h, min, z. B. -15min oder -1d2h; ouni Eenheet Minutten. Fir Hiweiser op verpassten Evenementer ass de Rappel beim Ufank néideg. Plazhalter: {markers}.",
+        "data": {
+          "timed_mode": "Evenementer mat Auerzäit",
+          "timed_ignored_log": "Ignoréiert Evenementer protokolléieren",
+          "start_reminder": "Rappel beim Ufank",
+          "start_text": "Text vum Rappel beim Ufank",
+          "reminders": "Rappeller fir Evenementer mat Auerzäit"
+        },
+        "data_description": {
+          "timed_mode": "Evenementer mat Auerzäit matdeelen oder ignoréieren.",
+          "timed_ignored_log": "Ignoréiert Evenementer eemol protokolléieren (Titel an Ufank).",
+          "start_reminder": "Beim Ufank schécken; néideg fir Hiweiser op verpassten Evenementer.",
+          "start_text": "Message beim Ufank, wann d’Këscht ugekräizt ass. D’Plazhalter ginn ersat.",
+          "reminders": "Gitt den Ofstand an den Text pro Rappel un, z. B. -15min oder -2h. Den Ufank gëtt separat agestallt."
+        }
+      },
+      "all_day": {
+        "title": "Rappeller – Ganzdeegsevenementer",
+        "description": "Wielt Modus, Auerzäit a Rappeller. Fir Deeg virdru gitt 1 bis 7 Deeg un, z. B. 1d oder 2j, ouni Stonnen oder Minutten. Fir Hiweiser ass de Rappel um Dag selwer néideg. Plazhalter: {markers}.",
+        "data": {
+          "all_day_mode": "Ganzdeegsevenementer",
+          "all_day_ignored_log": "Ignoréiert Evenementer protokolléieren",
+          "all_day_time": "Auerzäit vun de Ganzdeegsrappeller",
+          "same_day_reminder": "Rappel um Dag selwer",
+          "same_day_text": "Text vum Rappel um Dag selwer",
+          "all_day_reminders": "Rappeller fir Ganzdeegsevenementer"
+        },
+        "data_description": {
+          "all_day_mode": "Ganzdeegsevenementer matdeelen oder ignoréieren.",
+          "all_day_ignored_log": "Ignoréiert Ganzdeegsevenementer eemol protokolléieren (Titel an Ufank).",
+          "all_day_time": "Auerzäit fir d’Rappeller ze schécken.",
+          "same_day_reminder": "Um éischten Dag zu der agestallter Auerzäit schécken; néideg fir Hiweiser.",
+          "same_day_text": "Text um Dag selwer, wann d’Këscht ugekräizt ass.",
+          "all_day_reminders": "Gitt d’Zuel vun den Deeg virdrun an den Text un, z. B. 1d oder 2."
+        }
+      },
+      "hide": {
+        "title": "Evenementer verstoppen",
+        "description": "Titelen déi passen, ginn ausgeschloss, och ausstoend Rappeller. Bei Wierder gi Grouss- a Klengschreiwung, Akzenter an duebel Espacen ignoréiert.",
+        "data": {
+          "hidden_words": "Wierder fir ze verstoppen",
+          "hidden_pattern": "Regulären Ausdrock"
+        },
+        "data_description": {
+          "hidden_words": "Ee Wuert oder Ausdrock pro Feld. Eidel Felder ginn ignoréiert.",
+          "hidden_pattern": "Optionalen Python-Ausdrock ouni Berücksichtegung vu Grouss- a Klengschreiwung. Eidel heescht nëmme Wierder. Benotzt einfach Ausdréck."
+        }
+      },
+      "replace": {
+        "title": "Wierder ersetzen",
+        "description": "Ersetzt Text am Titel vun de Messagen an der Reiefolleg vun der Lëscht, ouni Grouss- a Klengschreiwung. En eidelen Ersatz läscht Text. Wann näischt bleift, gëtt den Originaltitel benotzt. Filtere benotzen den Originaltitel.",
+        "data": {
+          "replacements": "Ersetzungen"
+        },
+        "data_description": {
+          "replacements": "Gitt den Originaltext an den Ersatztext un."
+        }
+      },
+      "texts": {
+        "title": "Texter",
+        "description": "Titel an allgemeng Texter. Plazhalter: {markers}. Den Hiweis kann och {missed_by} benotzen.",
+        "data": {
+          "title_text": "Titel",
+          "ongoing_text": "Text vun engem Evenement dat schonn ugefaangen huet",
+          "past_text": "Text vun engem ofgeschlossenen Evenement",
+          "missed_text": "Text vum Hiweis op e verpassten Evenement"
+        },
+        "data_description": {
+          "title_text": "Titel vun all Message.",
+          "ongoing_text": "Wann d’Evenement schonn ugefaangen huet.",
+          "past_text": "Wann d’Evenement schonn eriwwer ass.",
+          "missed_text": "Wann de Rappel beim Ufank net ukomm ass."
+        }
+      },
+      "test": {
+        "title": "E Rappel testen",
+        "description": "Wielt e Rappel fir en direkten Test mat engem erfonnten Evenement. Aktuell Wäerter gi benotzt; Waardeschlaang an Historique ännere sech net.",
+        "data": {
+          "reminder": "Rappel fir ze testen"
+        },
+        "data_description": {
+          "reminder": "Zeréck an de Menü ouni eppes ze schécken."
+        }
+      },
+      "test_result": {
+        "title": "Testresultat",
+        "description": "Test „{reminder}“. Resultat pro Entitéit:\n\n{results}\n\nok heescht, datt d’Entitéit de Message akzeptéiert huet, net datt en um Apparat ukomm ass.",
+        "menu_options": {
+          "test": "En anere Rappel testen",
+          "init": "Zeréck an de Menü"
+        }
+      }
+    },
+    "error": {
+      "no_recipients": "Wielt op d’mannst een Empfänger.",
+      "fallback_overlap": "„{service}“ ass gläichzäiteg Haapt- a Reserveempfänger.",
+      "invalid_duration": "Ongülteg Dauer. Gitt eng Zuel ouni Zeechen a mat Eenheet un, z. B. 15min, 2h oder 1d.",
+      "invalid_expiry": "D’Dauer muss tëscht {min} an {max} leien.",
+      "nothing_to_notify": "Op d’mannst een Typ vun Evenementer muss matgedeelt ginn.",
+      "invalid_line": "Ongültege Rappel: {line}. Gitt en Zäitofstand oder eng Zuel vun Deeg un.",
+      "invalid_offset": "Den Ofstand {value} muss tëscht -7d an 7d leien.",
+      "invalid_days": "D’Zuel vun den Deeg {value} muss tëscht 1 a 7 leien.",
+      "duplicate_offset": "Den Ofstand {value} gëtt zweemol benotzt.",
+      "duplicate_days": "D’Zuel vun den Deeg {value} gëtt zweemol benotzt.",
+      "no_reminders": "Füügt op d’mannst ee Rappel dobäi.",
+      "empty_text": "Den Text däerf net eidel sinn.",
+      "text_too_long": "Den Text ass ze laang (maximal {max} Zeechen).",
+      "unknown_marker": "De Plazhalter {marker} ass onbekannt.",
+      "invalid_template": "Ongülteg oder net zoue geschweifte Klameren.",
+      "missed_requires_start_reminder": "Aktivéiert de Rappel beim Ufank oder deaktivéiert d’Hiweiser.",
+      "missed_requires_day0_reminder": "Aktivéiert de Rappel um Dag selwer oder deaktivéiert d’Hiweiser.",
+      "missed_requires_zero_reminders": "Fir all aktiven Evenementstyp ass e Rappel beim Ufank néideg.",
+      "start_in_list": "Läscht dësen Element an aktivéiert de Rappel beim Ufank iwwer der Lëscht.",
+      "same_day_in_list": "Läscht dësen Element an aktivéiert de Rappel um Dag selwer iwwer der Lëscht.",
+      "invalid_pattern": "Ongültege regulären Ausdrock: {error}.",
+      "pattern_matches_empty": "Den Ausdrock passt op eidelen Text a kéint all Evenementer verstoppen.",
+      "empty_search": "Gitt den Text fir ze ersetzen un oder läscht den Element."
+    }
+  },
+  "common": {
+    "default_reminder_before": "D'Evenement „{event_name}“ fänkt a {event_date} un.",
+    "default_reminder_start": "D'Evenement „{event_name}“ fänkt elo un.",
+    "default_all_day_before": "D'Evenement „{event_name}“ ass a {event_date}.",
+    "default_all_day_start": "D'Evenement „{event_name}“ ass haut.",
+    "default_ongoing": "D'Evenement „{event_name}“ huet virun {event_date} ugefaangen.",
+    "default_past": "D'Evenement „{event_name}“ ass eriwwer.",
+    "default_missed": "{missed_by} konnt net iwwer d'Evenement „{event_name}“ informéiert ginn.",
+    "test_notification_title": "Calendar NeverMiss Plus",
+    "test_notification_message": "Testnotifikatioun fir {calendar_name}.",
+    "test_event_name": "Testevenement",
+    "test_label_timed_before": "Evenement mat Auerzäit: {duration} virdrun",
+    "test_label_timed_start": "Evenement mat Auerzäit: beim Ufank",
+    "test_label_timed_after": "Evenement mat Auerzäit: {duration} nom Ufank",
+    "test_label_all_day_before": "Ganzdeegsevenement: {duration} virdrun",
+    "test_label_all_day_same_day": "Ganzdeegsevenement: um Dag selwer",
+    "test_label_missed": "Hiweis op e verpassten Evenement",
+    "test_label_back": "Zeréck an de Menü, näischt schécken"
+  },
+  "entity": {
+    "sensor": {
+      "pending": {
+        "name": "Ausstoend Rappeller"
+      },
+      "last_error": {
+        "name": "Leschte Feeler"
+      },
+      "last_success": {
+        "name": "Leschte geschéckte Rappel"
+      }
+    },
+    "binary_sensor": {
+      "send_problem": {
+        "name": "Problem beim Schécken"
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_found": {
+      "message": "Kee Calendar NeverMiss Plus-Profil mat der ID {entry_id}."
+    },
+    "entry_not_loaded": {
+      "message": "De Profil „{title}“ ass net gelueden."
+    },
+    "nothing_to_resend": {
+      "message": "Kee Rappel fir nach eng Kéier ze schécke fonnt."
+    },
+    "storage_unreadable": {
+      "message": "Donnéeën ({storage_key}) sinn net disponibel. Home Assistant probéiert nach eng Kéier."
+    },
+    "unsupported_storage_version": {
+      "message": "Donnéeën ({storage_key}) stame vun enger méi neier Versioun. Installéiert dës oder läscht d’Donnéeën an de Reparaturen."
+    }
+  },
+  "services": {
+    "run_now": {
+      "name": "Elo ausféieren",
+      "description": "Liest de Kalenner a schéckt déi fälleg Rappeller elo.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Rappelprofil",
+          "description": "Wielt de Profil; eidel start all geluede Profiller."
+        }
+      }
+    },
+    "resend": {
+      "name": "Rappel nach eng Kéier schécken",
+      "description": "Schéckt e Rappel nach eng Kéier, wann en nach gülteg ass.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Rappelprofil",
+          "description": "Profil deen de Rappel geschéckt huet."
+        },
+        "event_key": {
+          "name": "Evenementsschlëssel",
+          "description": "Schlëssel vum Evenement aus de Sensorattributer oder Bus-Evenementer."
+        },
+        "step_id": {
+          "name": "Rappel",
+          "description": "Identifikatioun vum Rappel, z. B. o-15 oder d0."
+        },
+        "recipient": {
+          "name": "Empfänger",
+          "description": "notify-Entitéit; eidel heescht all Empfänger."
+        }
+      }
+    },
+    "clear_queue": {
+      "name": "Waardeschlaang eidel maachen",
+      "description": "Läscht ausstoend Rappeller an Hiweiser, ouni se erëm an d’Waardeschlaang ze setzen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Rappelprofil",
+          "description": "Profil deem seng Waardeschlaang eidel gemaach gëtt."
+        }
+      }
+    },
+    "test_notification": {
+      "name": "Testnotifikatioun schécken",
+      "description": "Schéckt en Test un all Haapt- a Reserveempfänger ausserhalb vun der Waardeschlaang.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Rappelprofil",
+          "description": "Profil fir ze testen."
+        }
+      }
+    }
+  },
+  "issues": {
+    "unsupported_storage_version": {
+      "title": "{title}: Donnéeë vun enger méi neier Versioun",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Gespäichert Donnéeë läschen",
+            "description": "De Profil „{title}“ kann net starten: d’Donnéeën ({storage_key}) stame vun enger méi neier Versioun. Installéiert dës oder läscht d’Donnéeën. Waardeschlaang, Hiweiser an Historique ginn verluer; fälleg Rappeller kënnen erëm geschéckt ginn."
+          }
+        },
+        "abort": {
+          "entry_not_found": "Dëse Profil gëtt et net méi.",
+          "not_in_error": "De Profil ass mëttlerweil gestart; d’Donnéeë goufe behalen."
+        }
+      }
+    }
+  },
+  "selector": {
+    "all_day_mode": {
+      "options": {
+        "ignore": "Ignoréieren",
+        "notify": "Matdeelen"
+      }
+    },
+    "all_day_reminders": {
+      "fields": {
+        "days": {
+          "name": "Deeg virdrun",
+          "description": "1 bis 7 Deeg virdrun, z. B. 1d oder 2j; keng Stonnen oder Minutten."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Text vum Message mat Plazhalter."
+        }
+      }
+    },
+    "reminders": {
+      "fields": {
+        "offset": {
+          "name": "Zäitofstand",
+          "description": "Ofstand vum Ufank, z. B. -15min virdrun oder 2h dono; d/j, h, min."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Text vum Message mat Plazhalter."
+        }
+      }
+    },
+    "replacements": {
+      "fields": {
+        "search": {
+          "name": "Text fir ze ersetzen",
+          "description": "Sicht am Titel ouni Grouss- a Klengschreiwung; Espacen um Rand zielen."
+        },
+        "replace": {
+          "name": "Ersetzen duerch",
+          "description": "Eidel loossen, fir Text ze läschen."
+        }
+      }
+    },
+    "timed_mode": {
+      "options": {
+        "ignore": "Ignoréieren",
+        "notify": "Matdeelen"
+      }
+    }
+  }
+}

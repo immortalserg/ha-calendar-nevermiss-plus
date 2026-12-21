@@ -157,21 +157,24 @@ class TitleRules:
         words (tuple[str, ...]): The hidden words, normalised, non-empty and unique.
         pattern (re.Pattern[str] | None): The hidden regular expression, compiled case-insensitive; None for none.
         replacements (tuple[Replacement, ...]): The replacements, in the order of the list.
+        include (re.Pattern[str] | None): The optional positive filter of this notifier profile.
 
     """
 
     words: tuple[str, ...] = ()
     pattern: re.Pattern[str] | None = None
     replacements: tuple[Replacement, ...] = ()
+    include: re.Pattern[str] | None = None
 
     @classmethod
-    def from_options(cls, words: object, pattern: object, replacements: object) -> TitleRules:
+    def from_options(cls, words: object, pattern: object, replacements: object, include: object = None) -> TitleRules:
         """Build the rules from the stored options; never raises.
 
         Args:
             words (object): The stored hidden words.
             pattern (object): The stored hidden pattern (a blank or non-string value means none).
             replacements (object): The stored replacements.
+            include (object): Optional title inclusion expression for this profile.
 
         Returns:
             TitleRules: The rules. A pattern that does not compile is dropped with a warning.
@@ -183,7 +186,15 @@ class TitleRules:
                 compiled = compile_pattern(pattern)
             except re.error as err:
                 _LOGGER.warning("The hidden pattern of the options cannot be used: %s", err)
+        included: re.Pattern[str] | None = None
+        if isinstance(include, str) and include.strip():
+            try:
+                included = compile_pattern(include)
+            except re.error as err:
+                _LOGGER.warning("The inclusion pattern cannot be used: %s", err)
+                included = re.compile(r"(?!)")  # Invalid stored filter must not notify every event.
         return cls(
+            include=included,
             words=tuple(normalize_title(word) for word in hidden_words(words)),
             pattern=compiled,
             replacements=tuple(replacement_list(replacements)),
@@ -199,6 +210,8 @@ class TitleRules:
             bool: True when the normalised title contains a hidden word, or the pattern is found in the title.
 
         """
+        if self.include is not None and self.include.search(title) is None:
+            return True
         if self.words:
             normalised = normalize_title(title)
             if any(word in normalised for word in self.words):

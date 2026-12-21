@@ -7,8 +7,8 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from custom_components.calendar_nevermiss.const import DOMAIN, KindMode, Outcome
-from custom_components.calendar_nevermiss.models import (
+from custom_components.calendar_nevermiss_plus.const import DOMAIN, KindMode, Outcome
+from custom_components.calendar_nevermiss_plus.models import (
     AllDayRule,
     CalendarEventData,
     DefaultTexts,
@@ -28,8 +28,10 @@ COMPONENT = Path(__file__).parent.parent / "custom_components" / DOMAIN
 # The translation files by name: ``strings`` is the source, ``en`` and ``fr`` the translations.
 TRANSLATION_FILES = {
     "strings": COMPONENT / "strings.json",
-    "en": COMPONENT / "translations" / "en.json",
-    "fr": COMPONENT / "translations" / "fr.json",
+    **{
+        lang: COMPONENT / "translations" / f"{lang}.json"
+        for lang in ("en", "fr", "de", "ru", "uk", "lb", "pt", "it", "es")
+    },
 }
 
 DEFAULT_TEXTS = DefaultTexts(

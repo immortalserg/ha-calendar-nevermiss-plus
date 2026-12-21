@@ -1,4 +1,4 @@
-"""Parsing and validation of the options of the Calendar NeverMiss integration.
+"""Parsing and validation of the options of the Calendar NeverMiss Plus integration.
 
 The reminder lists are edited as lists of objects (object selectors), one item per rule: a duration typed as text and a
 text. The duration is ``-15``, ``2h``, ``4h35``, ``1d12h``... for timed events and ``1``, ``1d`` for all-day events; the

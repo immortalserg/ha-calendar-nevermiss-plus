@@ -1,6 +1,6 @@
 {
-  "name": "Calendar NeverMiss",
-  "filename": "calendar_nevermiss.zip",
+  "name": "Calendar NeverMiss Plus",
+  "filename": "calendar_nevermiss_plus.zip",
   "hacs": "2.0.0",
   "hide_default_branch": true,
   "homeassistant": "2026.11.0",

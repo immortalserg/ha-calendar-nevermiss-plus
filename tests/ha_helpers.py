@@ -9,11 +9,11 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any
 
-from custom_components.calendar_nevermiss.calendar_reader import CalendarReadError
-from custom_components.calendar_nevermiss.const import DOMAIN
-from custom_components.calendar_nevermiss.coordinator import NeverMissCoordinator
-from custom_components.calendar_nevermiss.models import CalendarEventData, NotifierState, event_key
-from custom_components.calendar_nevermiss.store import STORAGE_MINOR_VERSION, STORAGE_VERSION, storage_key
+from custom_components.calendar_nevermiss_plus.calendar_reader import CalendarReadError
+from custom_components.calendar_nevermiss_plus.const import DOMAIN
+from custom_components.calendar_nevermiss_plus.coordinator import NeverMissCoordinator
+from custom_components.calendar_nevermiss_plus.models import CalendarEventData, NotifierState, event_key
+from custom_components.calendar_nevermiss_plus.store import STORAGE_MINOR_VERSION, STORAGE_VERSION, storage_key
 from freezegun.api import FrozenDateTimeFactory
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 

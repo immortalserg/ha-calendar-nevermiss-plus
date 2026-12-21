@@ -4,8 +4,8 @@ import logging
 import re
 from unittest.mock import AsyncMock, patch
 
-from custom_components.calendar_nevermiss import i18n
-from custom_components.calendar_nevermiss.const import (
+from custom_components.calendar_nevermiss_plus import i18n
+from custom_components.calendar_nevermiss_plus.const import (
     DEFAULT_TEXT_KEYS,
     DOMAIN,
     DURATION_PLACEHOLDER,
@@ -16,8 +16,8 @@ from custom_components.calendar_nevermiss.const import (
     TK_TEST_LABEL_TIMED_AFTER,
     TK_TEST_LABEL_TIMED_BEFORE,
 )
-from custom_components.calendar_nevermiss.i18n import async_load_default_texts, async_load_sample_labels
-from custom_components.calendar_nevermiss.templates import KNOWN_MARKERS, MISSED_MARKERS, validate_template
+from custom_components.calendar_nevermiss_plus.i18n import async_load_default_texts, async_load_sample_labels
+from custom_components.calendar_nevermiss_plus.templates import KNOWN_MARKERS, MISSED_MARKERS, validate_template
 import pytest
 
 from homeassistant.core import HomeAssistant
@@ -58,7 +58,7 @@ LOADERS = [
 
 
 @pytest.mark.parametrize(("loader", "fields", "missing"), LOADERS)
-@pytest.mark.parametrize("language", ["en", "fr", "de"])
+@pytest.mark.parametrize("language", ["en", "fr", "de", "ru", "uk", "lb", "pt", "it", "es", "nl"])
 async def test_load_gives_the_texts_of_the_language_with_english_as_fallback(
     hass: HomeAssistant,
     caplog: pytest.LogCaptureFixture,
@@ -69,7 +69,7 @@ async def test_load_gives_the_texts_of_the_language_with_english_as_fallback(
 ) -> None:
     """Each field is the text of the file of the language of Home Assistant (English for an unknown one); nothing is logged."""
     hass.config.language = language
-    expected = load_common("en" if language == "de" else language)
+    expected = load_common("en" if language == "nl" else language)
 
     with caplog.at_level(logging.WARNING, logger=i18n.__name__):
         loaded = await loader(hass)  # type: ignore[operator]

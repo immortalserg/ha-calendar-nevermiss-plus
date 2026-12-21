@@ -1,0 +1,363 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Benachrichtigung hinzufügen",
+        "description": "Kalender und Empfänger auswählen. Weitere Einstellungen können später geändert werden.",
+        "data": {
+          "calendar_entity": "Kalender",
+          "recipients": "Empfänger",
+          "fallback_recipients": "Ersatzempfänger",
+          "include_pattern": "Titelfilter"
+        },
+        "data_description": {
+          "calendar_entity": "Kalender wählen. Mehrere Profile mit verschiedenen Titelfiltern sind möglich.",
+          "recipients": "Wählen Sie die notify-Entitäten für Erinnerungen.",
+          "fallback_recipients": "Optional: Sofortige Ersatzempfänger bei fehlgeschlagener Zustellung; keine Überschneidung mit Empfängern.",
+          "include_pattern": "Optionaler regulärer Ausdruck ohne Beachtung der Groß-/Kleinschreibung. Nur passende Titel werden gemeldet. Leer: alle Titel. Überlappende Profile senden separat."
+        }
+      }
+    },
+    "error": {
+      "no_recipients": "Mindestens einen Empfänger auswählen.",
+      "fallback_overlap": "„{service}“ ist Empfänger und Ersatzempfänger zugleich.",
+      "invalid_include_pattern": "Gültigen regulären Ausdruck mit höchstens 200 Zeichen eingeben."
+    },
+    "abort": {
+      "already_configured": "Ein Profil für diesen Kalender und Filter existiert bereits.",
+      "no_notify_entities": "Keine notify-Entität vorhanden. Richten Sie z. B. die Mobile App ein."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Benachrichtigungseinstellungen",
+        "description": "Seite auswählen. Gültige Änderungen führen zurück zum Menü. Der Test verwendet die aktuellen Werte. Erst Speichern übernimmt die Änderungen.",
+        "menu_options": {
+          "general": "Allgemein",
+          "reminders": "Erinnerungen – Termine mit Uhrzeit",
+          "all_day": "Erinnerungen – ganztägige Termine",
+          "hide": "Termine ausblenden",
+          "replace": "Wörter ersetzen",
+          "texts": "Texte",
+          "test": "Erinnerung testen",
+          "save": "Speichern"
+        }
+      },
+      "general": {
+        "title": "Allgemein",
+        "description": "Empfänger, Wiederholungsdauer und Nachrichtengruppierung.",
+        "data": {
+          "recipients": "Empfänger",
+          "fallback_recipients": "Ersatzempfänger",
+          "expiry_minutes": "Gültigkeitsdauer",
+          "missed_enabled": "Hinweise auf verpasste Termine",
+          "missed_expiry_minutes": "Gültigkeitsdauer des Hinweises",
+          "group": "Nachrichten gruppieren"
+        },
+        "data_description": {
+          "recipients": "notify-Entitäten auswählen. Gespeicherte Empfänger bleiben auch bei vorübergehender Nichtverfügbarkeit ausgewählt.",
+          "fallback_recipients": "Optional: Sofortige Ersatzempfänger bei fehlgeschlagener Zustellung; keine Überschneidung mit Empfängern.",
+          "expiry_minutes": "Wiederholungsdauer nach Fälligkeit, jede Minute. 6min bis 7d, z. B. 15min, 2h, 1d; Einheit erforderlich.",
+          "missed_enabled": "Hinweis bei fehlgeschlagener Zustellung zum Beginn. Aktivieren Sie die passende Erinnerung für jeden benachrichtigten Ereignistyp. Beim Ausschalten werden wartende Hinweise verworfen.",
+          "missed_expiry_minutes": "Wiederholungsdauer des Hinweises, z. B. 12h oder 1d.",
+          "group": "Fällige Erinnerungen mehrerer Termine pro Empfänger zusammenfassen."
+        }
+      },
+      "reminders": {
+        "title": "Erinnerungen – Termine mit Uhrzeit",
+        "description": "Modus und Erinnerungen einstellen. Negative Abstände vor, positive nach Beginn. Einheiten d/j, h, min (z. B. -15min, -1d2h); ohne Einheit Minuten. Bei Hinweisen auf verpasste Termine ist die Erinnerung zum Beginn Pflicht. Platzhalter: {markers}.",
+        "data": {
+          "timed_mode": "Termine mit Uhrzeit",
+          "timed_ignored_log": "Ignorierte Termine protokollieren",
+          "start_reminder": "Erinnerung zum Beginn",
+          "start_text": "Text der Erinnerung zum Beginn",
+          "reminders": "Erinnerungen für Termine mit Uhrzeit"
+        },
+        "data_description": {
+          "timed_mode": "Termine mit Uhrzeit benachrichtigen oder ignorieren.",
+          "timed_ignored_log": "Ignorierte Termine einmal protokollieren (Titel und Start).",
+          "start_reminder": "Beim Beginn senden. Erforderlich für Hinweise auf verpasste Termine.",
+          "start_text": "Nachricht zum Beginn; nur bei aktiviertem Kontrollkästchen. Platzhalter werden ersetzt.",
+          "reminders": "Je Erinnerung Zeitabstand und Text eingeben, z. B. -15min oder -2h. Beginn separat einstellen."
+        }
+      },
+      "all_day": {
+        "title": "Erinnerungen – ganztägige Termine",
+        "description": "Modus, Uhrzeit und Erinnerungen einstellen. Für frühere Tage 1 bis 7 Tage (z. B. 1d, 2j), keine Stunden oder Minuten. Bei Hinweisen auf verpasste Termine ist die Erinnerung am Tag Pflicht. Platzhalter: {markers}.",
+        "data": {
+          "all_day_mode": "Ganztägige Termine",
+          "all_day_ignored_log": "Ignorierte Termine protokollieren",
+          "all_day_time": "Uhrzeit der ganztägigen Erinnerungen",
+          "same_day_reminder": "Erinnerung am Tag",
+          "same_day_text": "Text der Erinnerung am Tag",
+          "all_day_reminders": "Erinnerungen für ganztägige Termine"
+        },
+        "data_description": {
+          "all_day_mode": "Ganztägige Termine benachrichtigen oder ignorieren.",
+          "all_day_ignored_log": "Ignorierte ganztägige Termine einmal protokollieren (Titel und Beginn).",
+          "all_day_time": "Uhrzeit für ganz­tägige Erinnerungen.",
+          "same_day_reminder": "Am ersten Tag zur eingestellten Uhrzeit senden. Erforderlich für Hinweise auf verpasste Termine.",
+          "same_day_text": "Nachricht am Tag, nur bei aktiviertem Kontrollkästchen.",
+          "all_day_reminders": "Tage vorher und Text eingeben, z. B. 1d oder 2. Den Tag selbst separat einstellen."
+        }
+      },
+      "hide": {
+        "title": "Termine ausblenden",
+        "description": "Passende Titel werden vollständig ausgeschlossen, auch wartende Erinnerungen. Wörter werden ohne Groß-/Kleinschreibung, Akzente und zusätzliche Leerzeichen gesucht.",
+        "data": {
+          "hidden_words": "Auszublendende Wörter",
+          "hidden_pattern": "Regulärer Ausdruck"
+        },
+        "data_description": {
+          "hidden_words": "Ein Wort oder Ausdruck pro Feld. Leere Felder werden ignoriert.",
+          "hidden_pattern": "Optionaler Python-Ausdruck, ohne Beachtung der Groß-/Kleinschreibung. Leer lassen für reine Wortfilter; einfache Ausdrücke verwenden."
+        }
+      },
+      "replace": {
+        "title": "Wörter ersetzen",
+        "description": "Titel in Nachrichten in Listenreihenfolge ersetzen, ohne Groß-/Kleinschreibung. Leerer Ersatz entfernt Text. Bei leerem Ergebnis bleibt der Originaltitel. Filter verwenden Originaltitel.",
+        "data": {
+          "replacements": "Ersetzungen"
+        },
+        "data_description": {
+          "replacements": "Je Eintrag den alten und neuen Text angeben."
+        }
+      },
+      "texts": {
+        "title": "Texte",
+        "description": "Titel und allgemeine Texte. Platzhalter: {markers}. Der Hinweis darf auch {missed_by} verwenden.",
+        "data": {
+          "title_text": "Titel",
+          "ongoing_text": "Text für laufende Termine",
+          "past_text": "Text für beendete Termine",
+          "missed_text": "Text des Hinweises auf verpasste Termine"
+        },
+        "data_description": {
+          "title_text": "Titel jeder Nachricht.",
+          "ongoing_text": "Verwendet, wenn der Termin bereits begonnen hat.",
+          "past_text": "Verwendet, wenn der Termin beendet ist.",
+          "missed_text": "Bei fehlgeschlagener Benachrichtigung zum Beginn."
+        }
+      },
+      "test": {
+        "title": "Erinnerung testen",
+        "description": "Eine Erinnerung auswählen und sofort mit einem Testtermin senden. Aktuelle, auch ungespeicherte Werte gelten; Warteschlange und Verlauf bleiben unverändert.",
+        "data": {
+          "reminder": "Zu testende Erinnerung"
+        },
+        "data_description": {
+          "reminder": "Zum Menü zurückkehren, ohne zu senden."
+        }
+      },
+      "test_result": {
+        "title": "Testergebnis",
+        "description": "Test „{reminder}“. Ergebnis je Entität:\n\n{results}\n\nok bedeutet Annahme durch die Entität, nicht Zustellung ans Gerät.",
+        "menu_options": {
+          "test": "Weitere Erinnerung testen",
+          "init": "Zurück zum Menü"
+        }
+      }
+    },
+    "error": {
+      "no_recipients": "Mindestens einen Empfänger auswählen.",
+      "fallback_overlap": "„{service}“ ist Empfänger und Ersatzempfänger zugleich.",
+      "invalid_duration": "Ungültige Zeitdauer. Zahl ohne Vorzeichen mit Einheit eingeben, z. B. 15min, 2h, 1d.",
+      "invalid_expiry": "Zeitdauer zwischen {min} und {max} erforderlich.",
+      "nothing_to_notify": "Mindestens einen Termintyp benachrichtigen.",
+      "invalid_line": "Ungültige Erinnerung: {line}. Zeitabstand oder Anzahl Tage eingeben.",
+      "invalid_offset": "Zeitabstand {value} außerhalb -7d bis 7d.",
+      "invalid_days": "Tagesanzahl {value} außerhalb 1 bis 7.",
+      "duplicate_offset": "Zeitabstand {value} doppelt.",
+      "duplicate_days": "Tagesanzahl {value} doppelt.",
+      "no_reminders": "Mindestens eine Erinnerung hinzufügen.",
+      "empty_text": "Text darf nicht leer sein.",
+      "text_too_long": "Text zu lang (maximal {max} Zeichen).",
+      "unknown_marker": "Unbekannter Platzhalter {marker}.",
+      "invalid_template": "Ungültige geschweifte Klammern.",
+      "missed_requires_start_reminder": "Erinnerung zum Beginn aktivieren oder Hinweise in Allgemein deaktivieren.",
+      "missed_requires_day0_reminder": "Erinnerung am Tag aktivieren oder Hinweise in Allgemein deaktivieren.",
+      "missed_requires_zero_reminders": "Für jeden aktiven Termintyp ist eine Anfangserinnerung nötig.",
+      "start_in_list": "Eintrag entfernen und Erinnerung zum Beginn oberhalb aktivieren.",
+      "same_day_in_list": "Eintrag entfernen und Erinnerung am Tag oberhalb aktivieren.",
+      "invalid_pattern": "Ungültiger regulärer Ausdruck: {error}.",
+      "pattern_matches_empty": "Der Ausdruck passt auf leeren Text und könnte alle Termine ausblenden.",
+      "empty_search": "Ersetzungstext angeben oder Eintrag entfernen."
+    }
+  },
+  "common": {
+    "default_reminder_before": "Der Termin „{event_name}“ beginnt in {event_date}.",
+    "default_reminder_start": "Der Termin „{event_name}“ beginnt jetzt.",
+    "default_all_day_before": "Der Termin „{event_name}“ ist in {event_date}.",
+    "default_all_day_start": "Der Termin „{event_name}“ ist heute.",
+    "default_ongoing": "Der Termin „{event_name}“ begann vor {event_date}.",
+    "default_past": "Der Termin „{event_name}“ ist beendet.",
+    "default_missed": "Der Termin „{event_name}“ konnte {missed_by} nicht mitgeteilt werden.",
+    "test_notification_title": "Calendar NeverMiss Plus",
+    "test_notification_message": "Testbenachrichtigung für {calendar_name}.",
+    "test_event_name": "Testtermin",
+    "test_label_timed_before": "Termine mit Uhrzeit: {duration} vorher",
+    "test_label_timed_start": "Termine mit Uhrzeit: zum Beginn",
+    "test_label_timed_after": "Termine mit Uhrzeit: {duration} nach Beginn",
+    "test_label_all_day_before": "Ganztägige Termine: {duration} vorher",
+    "test_label_all_day_same_day": "Ganztägige Termine: am Tag",
+    "test_label_missed": "Hinweis auf verpassten Termin",
+    "test_label_back": "Zurück zum Menü, nichts senden"
+  },
+  "entity": {
+    "sensor": {
+      "pending": {
+        "name": "Ausstehende Erinnerungen"
+      },
+      "last_error": {
+        "name": "Letzter Fehler"
+      },
+      "last_success": {
+        "name": "Letzte gesendete Erinnerung"
+      }
+    },
+    "binary_sensor": {
+      "send_problem": {
+        "name": "Sendeproblem"
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_found": {
+      "message": "Kein Calendar NeverMiss Plus-Profil mit der ID {entry_id}."
+    },
+    "entry_not_loaded": {
+      "message": "Profil „{title}“ ist nicht geladen."
+    },
+    "nothing_to_resend": {
+      "message": "Keine Erinnerung zum erneuten Senden gefunden."
+    },
+    "storage_unreadable": {
+      "message": "Gespeicherte Daten ({storage_key}) nicht lesbar. Home Assistant versucht es erneut."
+    },
+    "unsupported_storage_version": {
+      "message": "Daten ({storage_key}) stammen aus neuerer Version. Diese installieren oder Daten unter Reparaturen löschen."
+    }
+  },
+  "services": {
+    "run_now": {
+      "name": "Jetzt ausführen",
+      "description": "Kalender lesen und fällige Erinnerungen jetzt senden.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Benachrichtigungsprofil",
+          "description": "Profil auswählen; leer startet alle geladenen Profile."
+        }
+      }
+    },
+    "resend": {
+      "name": "Erinnerung erneut senden",
+      "description": "Erinnerung erneut senden, sofern noch fällig.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Benachrichtigungsprofil",
+          "description": "Profil, das die Erinnerung gesendet hat."
+        },
+        "event_key": {
+          "name": "Terminschlüssel",
+          "description": "Terminschlüssel aus Sensorattributen oder Busereignissen."
+        },
+        "step_id": {
+          "name": "Erinnerung",
+          "description": "Erinnerungskennung, z. B. o-15 oder d0."
+        },
+        "recipient": {
+          "name": "Empfänger",
+          "description": "notify-Entität; leer bedeutet alle Empfänger."
+        }
+      }
+    },
+    "clear_queue": {
+      "name": "Warteschlange leeren",
+      "description": "Wartende Erinnerungen und Hinweise dauerhaft aus der Warteschlange entfernen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Benachrichtigungsprofil",
+          "description": "Profil, dessen Warteschlange geleert wird."
+        }
+      }
+    },
+    "test_notification": {
+      "name": "Testbenachrichtigung senden",
+      "description": "Test an alle Empfänger und Ersatzempfänger außerhalb der Warteschlange senden.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Benachrichtigungsprofil",
+          "description": "Zu testendes Profil."
+        }
+      }
+    }
+  },
+  "issues": {
+    "unsupported_storage_version": {
+      "title": "{title}: Daten einer neueren Version",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Gespeicherte Daten löschen",
+            "description": "Profil „{title}“ kann nicht starten: Daten ({storage_key}) stammen aus einer neueren Version. Diese installieren oder Daten löschen. Warteschlange, Hinweise und Verlauf gehen verloren; fällige Erinnerungen können erneut gesendet werden."
+          }
+        },
+        "abort": {
+          "entry_not_found": "Dieses Profil existiert nicht mehr.",
+          "not_in_error": "Profil wurde inzwischen gestartet; Daten bleiben erhalten."
+        }
+      }
+    }
+  },
+  "selector": {
+    "all_day_mode": {
+      "options": {
+        "ignore": "Ignorieren",
+        "notify": "Benachrichtigen"
+      }
+    },
+    "all_day_reminders": {
+      "fields": {
+        "days": {
+          "name": "Tage vorher",
+          "description": "1 bis 7 Tage vorher, z. B. 1d oder 2j; keine Stunden oder Minuten."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Nachrichtentext mit Platzhaltern."
+        }
+      }
+    },
+    "reminders": {
+      "fields": {
+        "offset": {
+          "name": "Zeitabstand",
+          "description": "Abstand vom Beginn, z. B. -15min vorher oder 2h danach; d/j, h, min."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Nachrichtentext mit Platzhaltern."
+        }
+      }
+    },
+    "replacements": {
+      "fields": {
+        "search": {
+          "name": "Zu ersetzender Text",
+          "description": "Titel ohne Beachtung der Groß-/Kleinschreibung durchsuchen; Rand-Leerzeichen zählen."
+        },
+        "replace": {
+          "name": "Ersetzen durch",
+          "description": "Leer lassen, um Text zu entfernen."
+        }
+      }
+    },
+    "timed_mode": {
+      "options": {
+        "ignore": "Ignorieren",
+        "notify": "Benachrichtigen"
+      }
+    }
+  }
+}

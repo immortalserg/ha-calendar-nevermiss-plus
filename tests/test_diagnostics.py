@@ -6,8 +6,8 @@ from datetime import UTC, datetime
 import json
 from typing import Any
 
-from custom_components.calendar_nevermiss.diagnostics import async_get_config_entry_diagnostics
-from custom_components.calendar_nevermiss.models import ErrorInfo
+from custom_components.calendar_nevermiss_plus.diagnostics import async_get_config_entry_diagnostics
+from custom_components.calendar_nevermiss_plus.models import ErrorInfo
 from freezegun.api import FrozenDateTimeFactory
 import pytest
 

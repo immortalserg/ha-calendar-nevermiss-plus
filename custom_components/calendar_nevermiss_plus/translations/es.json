@@ -1,0 +1,363 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Añadir perfil de avisos",
+        "description": "Elige el calendario y los destinatarios. Las demás opciones se pueden cambiar después.",
+        "data": {
+          "calendar_entity": "Calendario",
+          "recipients": "Destinatarios",
+          "fallback_recipients": "Destinatarios de reserva",
+          "include_pattern": "Filtro del título"
+        },
+        "data_description": {
+          "calendar_entity": "Elige el calendario. Puedes crear varios perfiles con filtros distintos para el mismo calendario.",
+          "recipients": "Selecciona las entidades notify que recibirán los recordatorios.",
+          "fallback_recipients": "Opcional. Destinatarios de reserva avisados si falla la entrega al inicio; no pueden coincidir con los principales.",
+          "include_pattern": "Expresión regular opcional sin distinción de mayúsculas. Solo se notifican títulos coincidentes. Vacío: todos los títulos. Los perfiles superpuestos notifican por separado."
+        }
+      }
+    },
+    "error": {
+      "no_recipients": "Elige al menos un destinatario.",
+      "fallback_overlap": "«{service}» es destinatario principal y de reserva.",
+      "invalid_include_pattern": "Introduce una expresión regular válida de hasta 200 caracteres."
+    },
+    "abort": {
+      "already_configured": "Ya existe un perfil para este calendario y filtro.",
+      "no_notify_entities": "No hay entidades notify. Configura una integración de notificaciones, como la aplicación móvil."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones del perfil",
+        "description": "Elige una página. Los cambios válidos vuelven al menú. La prueba usa los valores actuales. Solo Guardar aplica los cambios.",
+        "menu_options": {
+          "general": "General",
+          "reminders": "Recordatorios — Eventos con horario",
+          "all_day": "Recordatorios — Eventos de día completo",
+          "hide": "Ocultar eventos",
+          "replace": "Reemplazar palabras",
+          "texts": "Textos",
+          "test": "Probar un recordatorio",
+          "save": "Guardar"
+        }
+      },
+      "general": {
+        "title": "General",
+        "description": "Destinatarios, duración de los reintentos y agrupación de mensajes.",
+        "data": {
+          "recipients": "Destinatarios",
+          "fallback_recipients": "Destinatarios de reserva",
+          "expiry_minutes": "Caducidad",
+          "missed_enabled": "Avisos de eventos perdidos",
+          "missed_expiry_minutes": "Validez del aviso de evento perdido",
+          "group": "Agrupar mensajes"
+        },
+        "data_description": {
+          "recipients": "Selecciona entidades notify. Las ya guardadas siguen seleccionadas incluso si no están disponibles.",
+          "fallback_recipients": "Opcional. Destinatarios de reserva avisados si falla la entrega al inicio; no pueden coincidir con los principales.",
+          "expiry_minutes": "Duración de los reintentos cada minuto, de 6min a 7d, por ejemplo 15min o 2h. Indica la unidad.",
+          "missed_enabled": "Avisar si no se entrega el recordatorio inicial. Cada tipo activo requiere el recordatorio al inicio o el mismo día. Desactivar elimina avisos pendientes.",
+          "missed_expiry_minutes": "Duración de los reintentos de avisos de eventos perdidos, por ejemplo 12h o 1d.",
+          "group": "Agrupar recordatorios de varios eventos en un mensaje por destinatario."
+        }
+      },
+      "reminders": {
+        "title": "Recordatorios — Eventos con horario",
+        "description": "Elige modo y recordatorios. Intervalo negativo antes del inicio, positivo después. Unidades d/j, h, min, p. ej. -15min o -1d2h; sin unidad son minutos. Los avisos de eventos perdidos requieren recordatorio inicial. Marcadores: {markers}.",
+        "data": {
+          "timed_mode": "Eventos con horario",
+          "timed_ignored_log": "Registrar eventos ignorados",
+          "start_reminder": "Recordatorio al inicio",
+          "start_text": "Texto del recordatorio al inicio",
+          "reminders": "Recordatorios de eventos con horario"
+        },
+        "data_description": {
+          "timed_mode": "Notificar o ignorar eventos con horario.",
+          "timed_ignored_log": "Registrar eventos ignorados una vez (título e inicio).",
+          "start_reminder": "Enviar al inicio; obligatorio para avisos de eventos perdidos.",
+          "start_text": "Mensaje inicial si la casilla está marcada. Se sustituyen los marcadores.",
+          "reminders": "Añade intervalo y texto para cada recordatorio, por ejemplo -15min o -2h. Configura el inicio aparte."
+        }
+      },
+      "all_day": {
+        "title": "Recordatorios — Eventos de día completo",
+        "description": "Elige modo, hora y recordatorios. Para días previos indica de 1 a 7, por ejemplo 1d o 2j, sin horas ni minutos. Los avisos de eventos perdidos requieren recordatorio el mismo día. Marcadores: {markers}.",
+        "data": {
+          "all_day_mode": "Eventos de día completo",
+          "all_day_ignored_log": "Registrar eventos ignorados",
+          "all_day_time": "Hora de los recordatorios de día completo",
+          "same_day_reminder": "Recordatorio el mismo día",
+          "same_day_text": "Texto del recordatorio el mismo día",
+          "all_day_reminders": "Recordatorios de eventos de día completo"
+        },
+        "data_description": {
+          "all_day_mode": "Notificar o ignorar los eventos de día completo.",
+          "all_day_ignored_log": "Registrar eventos de día completo ignorados una vez (título e inicio).",
+          "all_day_time": "Hora de envío de los recordatorios.",
+          "same_day_reminder": "Enviar el primer día a la hora indicada; obligatorio para avisos de eventos perdidos.",
+          "same_day_text": "Mensaje del mismo día, si está activada la casilla.",
+          "all_day_reminders": "Indica días previos y texto, por ejemplo 1d o 2. Configura el mismo día aparte."
+        }
+      },
+      "hide": {
+        "title": "Ocultar eventos",
+        "description": "Los títulos coincidentes quedan excluidos, incluidos recordatorios pendientes. La búsqueda de palabras ignora mayúsculas, acentos y espacios repetidos.",
+        "data": {
+          "hidden_words": "Palabras que ocultar",
+          "hidden_pattern": "Expresión regular"
+        },
+        "data_description": {
+          "hidden_words": "Una palabra o frase por campo; se ignoran los campos vacíos.",
+          "hidden_pattern": "Expresión Python opcional sin distinción de mayúsculas. Vacío mantiene solo las palabras. Usa expresiones sencillas."
+        }
+      },
+      "replace": {
+        "title": "Reemplazar palabras",
+        "description": "Sustituye texto en los títulos de mensajes por orden de lista sin distinguir mayúsculas. Una sustitución vacía elimina texto. Si el resultado queda vacío se conserva el título original. Los filtros usan el original.",
+        "data": {
+          "replacements": "Sustituciones"
+        },
+        "data_description": {
+          "replacements": "Introduce el texto original y el reemplazo."
+        }
+      },
+      "texts": {
+        "title": "Textos",
+        "description": "Título y textos generales. Marcadores: {markers}. El aviso también permite {missed_by}.",
+        "data": {
+          "title_text": "Título",
+          "ongoing_text": "Texto de un evento ya iniciado",
+          "past_text": "Texto de un evento terminado",
+          "missed_text": "Texto del aviso de evento perdido"
+        },
+        "data_description": {
+          "title_text": "Título de cada mensaje.",
+          "ongoing_text": "Se usa cuando el evento ya ha comenzado.",
+          "past_text": "Se usa cuando el evento ya ha terminado.",
+          "missed_text": "Se envía si no se pudo notificar el inicio."
+        }
+      },
+      "test": {
+        "title": "Probar un recordatorio",
+        "description": "Elige un recordatorio para enviarlo inmediatamente con un evento ficticio. Usa los valores actuales; la cola y el historial no cambian.",
+        "data": {
+          "reminder": "Recordatorio que probar"
+        },
+        "data_description": {
+          "reminder": "Vuelve al menú sin enviar."
+        }
+      },
+      "test_result": {
+        "title": "Resultado de la prueba",
+        "description": "Prueba «{reminder}». Resultado por entidad:\n\n{results}\n\nok significa que la entidad aceptó el mensaje, no que llegó al dispositivo.",
+        "menu_options": {
+          "test": "Probar otro recordatorio",
+          "init": "Volver al menú"
+        }
+      }
+    },
+    "error": {
+      "no_recipients": "Elige al menos un destinatario.",
+      "fallback_overlap": "«{service}» es destinatario principal y de reserva.",
+      "invalid_duration": "Intervalo inválido. Indica número sin signo y unidad, por ejemplo 15min, 2h o 1d.",
+      "invalid_expiry": "El intervalo debe estar entre {min} y {max}.",
+      "nothing_to_notify": "No puedes ignorar ambos tipos de evento.",
+      "invalid_line": "Recordatorio inválido: {line}. Indica intervalo o número de días.",
+      "invalid_offset": "El intervalo {value} debe estar entre -7d y 7d.",
+      "invalid_days": "El número de días {value} debe estar entre 1 y 7.",
+      "duplicate_offset": "Intervalo {value} duplicado.",
+      "duplicate_days": "Número de días {value} duplicado.",
+      "no_reminders": "Añade al menos un recordatorio.",
+      "empty_text": "El texto no puede estar vacío.",
+      "text_too_long": "Texto demasiado largo (máximo {max} caracteres).",
+      "unknown_marker": "Marcador desconocido {marker}.",
+      "invalid_template": "Llaves no válidas o desequilibradas.",
+      "missed_requires_start_reminder": "Activa el recordatorio al inicio o desactiva avisos de eventos perdidos.",
+      "missed_requires_day0_reminder": "Activa el recordatorio el mismo día o desactiva avisos de eventos perdidos.",
+      "missed_requires_zero_reminders": "Cada tipo activo requiere un recordatorio inicial.",
+      "start_in_list": "Elimina el elemento y activa el recordatorio al inicio encima de la lista.",
+      "same_day_in_list": "Elimina el elemento y activa el recordatorio el mismo día encima de la lista.",
+      "invalid_pattern": "Expresión regular inválida: {error}.",
+      "pattern_matches_empty": "La expresión coincide con texto vacío y puede ocultar todos los eventos.",
+      "empty_search": "Indica el texto que reemplazar o elimina el elemento."
+    }
+  },
+  "common": {
+    "default_reminder_before": "El evento «{event_name}» empieza en {event_date}.",
+    "default_reminder_start": "El evento «{event_name}» empieza ahora.",
+    "default_all_day_before": "El evento «{event_name}» es dentro de {event_date}.",
+    "default_all_day_start": "El evento «{event_name}» es hoy.",
+    "default_ongoing": "El evento «{event_name}» empezó hace {event_date}.",
+    "default_past": "El evento «{event_name}» ha terminado.",
+    "default_missed": "No se pudo notificar a {missed_by} el evento «{event_name}».",
+    "test_notification_title": "Calendar NeverMiss Plus",
+    "test_notification_message": "Notificación de prueba para {calendar_name}.",
+    "test_event_name": "Evento de prueba",
+    "test_label_timed_before": "Eventos con horario: {duration} antes",
+    "test_label_timed_start": "Eventos con horario: al inicio",
+    "test_label_timed_after": "Eventos con horario: {duration} después del inicio",
+    "test_label_all_day_before": "Eventos de día completo: {duration} antes",
+    "test_label_all_day_same_day": "Eventos de día completo: el mismo día",
+    "test_label_missed": "Aviso de evento perdido",
+    "test_label_back": "Volver al menú sin enviar"
+  },
+  "entity": {
+    "sensor": {
+      "pending": {
+        "name": "Recordatorios pendientes"
+      },
+      "last_error": {
+        "name": "Último error"
+      },
+      "last_success": {
+        "name": "Último recordatorio enviado"
+      }
+    },
+    "binary_sensor": {
+      "send_problem": {
+        "name": "Problema de envío"
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_found": {
+      "message": "Ningún perfil Calendar NeverMiss Plus tiene el ID {entry_id}."
+    },
+    "entry_not_loaded": {
+      "message": "El perfil «{title}» no está cargado."
+    },
+    "nothing_to_resend": {
+      "message": "No se encontró el recordatorio que reenviar."
+    },
+    "storage_unreadable": {
+      "message": "Datos ({storage_key}) no disponibles. Home Assistant volverá a intentarlo."
+    },
+    "unsupported_storage_version": {
+      "message": "Datos ({storage_key}) de una versión posterior. Instálala o elimina los datos en reparaciones."
+    }
+  },
+  "services": {
+    "run_now": {
+      "name": "Ejecutar ahora",
+      "description": "Leer el calendario y enviar ahora los recordatorios debidos.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Perfil de avisos",
+          "description": "Elige perfil; vacío ejecuta todos los perfiles cargados."
+        }
+      }
+    },
+    "resend": {
+      "name": "Reenviar un recordatorio",
+      "description": "Reenviar un recordatorio si aún es válido.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Perfil de avisos",
+          "description": "Perfil que envió el recordatorio."
+        },
+        "event_key": {
+          "name": "Clave del evento",
+          "description": "Clave del evento en los atributos del sensor o eventos del bus."
+        },
+        "step_id": {
+          "name": "Recordatorio",
+          "description": "Identificador, por ejemplo o-15 o d0."
+        },
+        "recipient": {
+          "name": "Destinatario",
+          "description": "Entidad notify; vacío significa todos los destinatarios."
+        }
+      }
+    },
+    "clear_queue": {
+      "name": "Vaciar la cola",
+      "description": "Eliminar los recordatorios y avisos pendientes sin volver a encolarlos.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Perfil de avisos",
+          "description": "Perfil cuya cola se vacía."
+        }
+      }
+    },
+    "test_notification": {
+      "name": "Enviar una notificación de prueba",
+      "description": "Enviar prueba a todos los destinatarios principales y de reserva fuera de la cola.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Perfil de avisos",
+          "description": "Perfil que probar."
+        }
+      }
+    }
+  },
+  "issues": {
+    "unsupported_storage_version": {
+      "title": "{title}: datos de una versión posterior",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Eliminar datos guardados",
+            "description": "El perfil «{title}» no puede iniciarse: los datos ({storage_key}) proceden de una versión posterior. Instálala o elimina los datos. Se perderán cola, avisos e historial; los recordatorios aún válidos podrían reenviarse."
+          }
+        },
+        "abort": {
+          "entry_not_found": "Este perfil ya no existe.",
+          "not_in_error": "El perfil ya se inició; los datos se conservaron."
+        }
+      }
+    }
+  },
+  "selector": {
+    "all_day_mode": {
+      "options": {
+        "ignore": "Ignorar",
+        "notify": "Notificar"
+      }
+    },
+    "all_day_reminders": {
+      "fields": {
+        "days": {
+          "name": "Días antes",
+          "description": "De 1 a 7 días antes, por ejemplo 1d o 2j; sin horas ni minutos."
+        },
+        "text": {
+          "name": "Texto",
+          "description": "Texto del mensaje con marcadores."
+        }
+      }
+    },
+    "reminders": {
+      "fields": {
+        "offset": {
+          "name": "Intervalo",
+          "description": "Intervalo desde el inicio, por ejemplo -15min antes o 2h después; d/j, h, min."
+        },
+        "text": {
+          "name": "Texto",
+          "description": "Texto del mensaje con marcadores."
+        }
+      }
+    },
+    "replacements": {
+      "fields": {
+        "search": {
+          "name": "Texto que reemplazar",
+          "description": "Buscar en el título sin distinguir mayúsculas; los espacios de los extremos cuentan."
+        },
+        "replace": {
+          "name": "Reemplazar por",
+          "description": "Deja vacío para eliminar texto."
+        }
+      }
+    },
+    "timed_mode": {
+      "options": {
+        "ignore": "Ignorar",
+        "notify": "Notificar"
+      }
+    }
+  }
+}

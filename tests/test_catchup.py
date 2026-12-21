@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
-from custom_components.calendar_nevermiss.catchup import (
+from custom_components.calendar_nevermiss_plus.catchup import (
     Delivery,
     SendResult,
     Transition,
@@ -17,13 +17,13 @@ from custom_components.calendar_nevermiss.catchup import (
     reconcile,
     select_deliveries,
 )
-from custom_components.calendar_nevermiss.const import (
+from custom_components.calendar_nevermiss_plus.const import (
     LEDGER_RETENTION,
     STATE_MAX_LEN,
     KindMode,
     Outcome,
 )
-from custom_components.calendar_nevermiss.models import (
+from custom_components.calendar_nevermiss_plus.models import (
     AllDayRule,
     CalendarEventData,
     LedgerEntry,
@@ -32,8 +32,8 @@ from custom_components.calendar_nevermiss.models import (
     ReminderRule,
     event_key,
 )
-from custom_components.calendar_nevermiss.planner import ReadWindow, build_steps
-from custom_components.calendar_nevermiss.titles import TitleRules
+from custom_components.calendar_nevermiss_plus.planner import ReadWindow, build_steps
+from custom_components.calendar_nevermiss_plus.titles import TitleRules
 import pytest
 
 from .helpers import (

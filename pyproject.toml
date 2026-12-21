@@ -8,7 +8,7 @@ license = "MIT"
 # is whatever the pinned homeassistant requires.
 requires-python = ">=3.14.2,<3.15"
 authors = [{ name = "Bastien Gautier", email = "contact@bastiengautier.com" }]
-maintainers = [{ name = "Bastien Gautier", email = "contact@bastiengautier.com" }]
+maintainers = [{ name = "immortalserg" }]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Framework :: AsyncIO",
@@ -20,11 +20,11 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/bastgau/ha-calendar-nevermiss"
-Documentation = "https://github.com/bastgau/ha-calendar-nevermiss"
-Repository = "https://github.com/bastgau/ha-calendar-nevermiss"
-"Bug Tracker" = "https://github.com/bastgau/ha-calendar-nevermiss/issues"
-Changelog = "https://github.com/bastgau/ha-calendar-nevermiss/releases"
+Homepage = "https://github.com/immortalserg/ha-calendar-nevermiss-plus"
+Documentation = "https://github.com/immortalserg/ha-calendar-nevermiss-plus"
+Repository = "https://github.com/immortalserg/ha-calendar-nevermiss-plus"
+"Bug Tracker" = "https://github.com/immortalserg/ha-calendar-nevermiss-plus/issues"
+Changelog = "https://github.com/immortalserg/ha-calendar-nevermiss-plus/releases"
 
 # Groups rather than one flat list so that CI installs only what each job needs.
 # The ~45 packages `default_config` pulls in for a local `hass` are deliberately
@@ -60,7 +60,7 @@ default-groups = ["homeassistant", "lint", "test"]
 target-version = "py313"
 line-length = 120
 indent-width = 4
-src = ["custom_components/calendar_nevermiss"]
+src = ["custom_components/calendar_nevermiss_plus"]
 # Home Assistant test scaffolding some repositories carry in tests/ (absent elsewhere, so harmless).
 exclude = ["tests/testing_config/*", "tests/typing.py"]
 
@@ -180,7 +180,7 @@ pythonpath = ["."]
 # `pytest` from VSCode or while iterating on one test is never gated.
 
 [tool.coverage.run]
-source = ["custom_components/calendar_nevermiss"]
+source = ["custom_components/calendar_nevermiss_plus"]
 # VSCode's Python Testing extension invokes pytest with its own --cov=.
 # argument, overriding `source` above. `omit` still applies afterwards, so
 # it keeps tests/ out of the coverage report regardless of how pytest-cov
@@ -213,5 +213,5 @@ todo_section = "forbidden"
 blank_lines_before_closing_quotes = 0
 
 [[tool.docstring-linter.overrides]]
-paths = ["custom_components/calendar_nevermiss/*.py"]
+paths = ["custom_components/calendar_nevermiss_plus/*.py"]
 summary_max_length = 120

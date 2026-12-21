@@ -5,7 +5,7 @@
 from datetime import timedelta
 from typing import Any
 
-from custom_components.calendar_nevermiss.models import MissedNotice, NotifierState
+from custom_components.calendar_nevermiss_plus.models import MissedNotice, NotifierState
 from freezegun.api import FrozenDateTimeFactory
 import pytest
 

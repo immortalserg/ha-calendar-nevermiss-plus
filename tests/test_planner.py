@@ -2,9 +2,9 @@
 
 from datetime import UTC, date, datetime, time, timedelta
 
-from custom_components.calendar_nevermiss.const import OUTAGE_LOOKBACK_CAP, EventStatus, KindMode
-from custom_components.calendar_nevermiss.models import AllDayRule, ReminderRule, event_key
-from custom_components.calendar_nevermiss.planner import (
+from custom_components.calendar_nevermiss_plus.const import OUTAGE_LOOKBACK_CAP, EventStatus, KindMode
+from custom_components.calendar_nevermiss_plus.models import AllDayRule, ReminderRule, event_key
+from custom_components.calendar_nevermiss_plus.planner import (
     ReadWindow,
     all_day_notify_at,
     build_steps,
@@ -14,7 +14,7 @@ from custom_components.calendar_nevermiss.planner import (
     is_start_step,
     read_window,
 )
-from custom_components.calendar_nevermiss.titles import TitleRules
+from custom_components.calendar_nevermiss_plus.titles import TitleRules
 import pytest
 
 from .helpers import CALENDAR, TZ, make_config, make_event

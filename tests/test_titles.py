@@ -3,8 +3,8 @@
 import logging
 import re
 
-from custom_components.calendar_nevermiss.const import EVENT_FIELD_MAX_LEN
-from custom_components.calendar_nevermiss.titles import (
+from custom_components.calendar_nevermiss_plus.const import EVENT_FIELD_MAX_LEN
+from custom_components.calendar_nevermiss_plus.titles import (
     Replacement,
     TitleRules,
     compile_pattern,
@@ -193,3 +193,13 @@ def test_display(rules: TitleRules, title: str, expected: str) -> None:
 def test_display_growth_is_bounded() -> None:
     """A replacement that makes the title longer cannot go beyond the field cap."""
     assert len(_replacing(("a", "a" * 200)).display("a" * EVENT_FIELD_MAX_LEN)) <= EVENT_FIELD_MAX_LEN
+
+
+def test_profile_inclusion() -> None:
+    """Only matching event titles are eligible, independent of title case."""
+    rules = TitleRules.from_options([], "", [], "dentist|дантист")
+    assert not rules.is_hidden("ДАНТИСТ")
+    assert not rules.is_hidden("Dentist appointment")
+    assert rules.is_hidden("Sport")
+    assert TitleRules.from_options([], "", [], "[").is_hidden("Dentist")
+    assert not TitleRules.from_options([], "", [], "").is_hidden("Sport")

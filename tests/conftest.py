@@ -1,4 +1,4 @@
-"""Shared fixtures for the Calendar NeverMiss tests."""
+"""Shared fixtures for the Calendar NeverMiss Plus tests."""
 
 # Imported before any Home Assistant fixture starts, so that Home Assistant finds the
 # integration under the repository's custom_components/. pytest-homeassistant enables
@@ -24,7 +24,7 @@ async def calendar(hass: HomeAssistant) -> Generator[FakeCalendar]:
     await hass.config.async_set_time_zone("Europe/Paris")
     hass.states.async_set(CALENDAR, "off", {"friendly_name": CALENDAR_NAME})
     fake = FakeCalendar()
-    with patch("custom_components.calendar_nevermiss.coordinator.async_read_events", new=fake.read):
+    with patch("custom_components.calendar_nevermiss_plus.coordinator.async_read_events", new=fake.read):
         yield fake
 
 

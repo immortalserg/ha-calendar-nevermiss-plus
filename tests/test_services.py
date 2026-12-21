@@ -4,7 +4,7 @@
 
 from typing import Any
 
-from custom_components.calendar_nevermiss.const import (
+from custom_components.calendar_nevermiss_plus.const import (
     DOMAIN,
     SERVICE_CLEAR_QUEUE,
     SERVICE_RESEND,
@@ -12,7 +12,7 @@ from custom_components.calendar_nevermiss.const import (
     SERVICE_TEST_NOTIFICATION,
     Outcome,
 )
-from custom_components.calendar_nevermiss.store import storage_key
+from custom_components.calendar_nevermiss_plus.store import storage_key
 from freezegun.api import FrozenDateTimeFactory
 import probatio
 import pytest
@@ -91,7 +91,7 @@ async def test_unknown_entry_or_entry_of_another_domain_is_not_found(
     assert raised.value.translation_domain == DOMAIN
     assert raised.value.translation_key == "entry_not_found"
     assert raised.value.translation_placeholders == {"entry_id": entry_id}
-    assert str(raised.value) == f"No Calendar NeverMiss notifier has the id {entry_id}"
+    assert str(raised.value) == f"No Calendar NeverMiss Plus notifier has the id {entry_id}"
 
 
 @pytest.mark.parametrize(("action", "extra"), ENTRY_ACTIONS[:1])

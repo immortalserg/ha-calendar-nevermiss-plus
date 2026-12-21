@@ -2,7 +2,7 @@
 
 from datetime import UTC, date, datetime, timedelta
 
-from custom_components.calendar_nevermiss.templates import (
+from custom_components.calendar_nevermiss_plus.templates import (
     ERROR_INVALID_TEMPLATE,
     ERROR_UNKNOWN_MARKER,
     KNOWN_MARKERS,
@@ -16,7 +16,7 @@ from custom_components.calendar_nevermiss.templates import (
     truncate,
     validate_template,
 )
-from custom_components.calendar_nevermiss.titles import TitleRules
+from custom_components.calendar_nevermiss_plus.titles import TitleRules
 import pytest
 
 from .helpers import TZ, make_event
@@ -138,7 +138,7 @@ def test_humanize_days(days: int, french: str, english: str) -> None:
     assert humanize_days(days, "fr") == french
     assert humanize_days(days, "en") == english
     assert humanize_days(1, "FR") == humanize_days(1, "fr-CA") == "1 jour"
-    assert humanize_days(1, "de") == humanize_days(1, "") == "1 day"
+    assert humanize_days(1, "nl") == humanize_days(1, "") == "1 day"
 
 
 @pytest.mark.parametrize(
@@ -283,3 +283,14 @@ def test_build_context_shows_the_replaced_title_only_in_the_name() -> None:
     assert context["event_name"] == "Bastien"
     assert context["event_description"] == "Bastien - anniversaire at home"
     assert build_context(event, NOW, TZ, "c", "en", titles=hiding)["event_name"] == "Bastien - anniversaire"
+
+
+def test_plus_localized_duration() -> None:
+    """Localized units for the additional languages."""
+    assert humanize_days(2, "de") == "2 Tage"
+    assert humanize_days(2, "lb") == "2 Deeg"
+    assert humanize_days(2, "ru") == "2 дн."
+    assert humanize_minutes(90, "uk") == "1 год 30 хв"
+    assert humanize_days(2, "pt") == "2 dias"
+    assert humanize_days(2, "it") == "2 giorni"
+    assert humanize_days(2, "es") == "2 días"

@@ -12,16 +12,16 @@ import logging
 from typing import Any
 from unittest.mock import AsyncMock, patch
 
-from custom_components.calendar_nevermiss.const import (
+from custom_components.calendar_nevermiss_plus.const import (
     EVENT_EXPIRED,
     EVENT_FAILED,
     EVENT_SENT,
     Outcome,
 )
-from custom_components.calendar_nevermiss.coordinator import NeverMissCoordinator
-from custom_components.calendar_nevermiss.models import MissedNotice, NotifierState, PendingItem, event_key
-from custom_components.calendar_nevermiss.sender import async_send
-from custom_components.calendar_nevermiss.store import storage_key
+from custom_components.calendar_nevermiss_plus.coordinator import NeverMissCoordinator
+from custom_components.calendar_nevermiss_plus.models import MissedNotice, NotifierState, PendingItem, event_key
+from custom_components.calendar_nevermiss_plus.sender import async_send
+from custom_components.calendar_nevermiss_plus.store import storage_key
 from freezegun.api import FrozenDateTimeFactory
 import pytest
 from pytest_homeassistant.common import async_fire_time_changed, flush_store
@@ -51,7 +51,7 @@ from .ha_helpers import (
 )
 from .helpers import CALENDAR, TZ, at, make_event
 
-COORDINATOR_LOGGER = "custom_components.calendar_nevermiss.coordinator"
+COORDINATOR_LOGGER = "custom_components.calendar_nevermiss_plus.coordinator"
 
 # With ``expiry_minutes`` 6 the start step, due at 08:00, expires here.
 T_START_EXPIRED = "2027-03-10 08:06:00+00:00"

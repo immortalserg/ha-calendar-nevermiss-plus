@@ -1,0 +1,21 @@
+{
+  "domain": "calendar_nevermiss_plus",
+  "name": "Calendar NeverMiss Plus",
+  "categories": [
+    "productivity_information.calendars_todos"
+  ],
+  "codeowners": [
+    "@immortalserg"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "calendar",
+    "notify"
+  ],
+  "documentation": "https://github.com/immortalserg/ha-calendar-nevermiss-plus",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/immortalserg/ha-calendar-nevermiss-plus/issues",
+  "requirements": [],
+  "version": "0.0.0"
+}
