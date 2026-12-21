@@ -28,7 +28,10 @@ COMPONENT = Path(__file__).parent.parent / "custom_components" / DOMAIN
 # The translation files by name: ``strings`` is the source, ``en`` and ``fr`` the translations.
 TRANSLATION_FILES = {
     "strings": COMPONENT / "strings.json",
-    **{lang: COMPONENT / "translations" / f"{lang}.json" for lang in ("en", "fr", "de", "ru", "uk", "lb", "pt", "it", "es")},
+    **{
+        lang: COMPONENT / "translations" / f"{lang}.json"
+        for lang in ("en", "fr", "de", "ru", "uk", "lb", "pt", "it", "es")
+    },
 }
 
 DEFAULT_TEXTS = DefaultTexts(

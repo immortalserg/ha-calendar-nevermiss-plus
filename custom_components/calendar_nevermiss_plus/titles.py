@@ -167,9 +167,7 @@ class TitleRules:
     include: re.Pattern[str] | None = None
 
     @classmethod
-    def from_options(
-        cls, words: object, pattern: object, replacements: object, include: object = None
-    ) -> TitleRules:
+    def from_options(cls, words: object, pattern: object, replacements: object, include: object = None) -> TitleRules:
         """Build the rules from the stored options; never raises.
 
         Args:

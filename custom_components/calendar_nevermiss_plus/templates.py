@@ -162,19 +162,16 @@ def _day_unit(count: int, lang: str) -> str:
     if _is_french(lang):
         return "jours" if count >= 2 else "jour"
     code = lang.lower().replace("_", "-").split("-")[0]
-    if code in {"ru", "uk"}:
-        return "дн."
-    if code == "de":
-        return "Tag" if count == 1 else "Tage"
-    if code == "lb":
-        return "Dag" if count == 1 else "Deeg"
-    if code == "pt":
-        return "dia" if count == 1 else "dias"
-    if code == "it":
-        return "giorno" if count == 1 else "giorni"
-    if code == "es":
-        return "día" if count == 1 else "días"
-    return "days" if count != 1 else "day"
+    singular, plural = {
+        "ru": ("дн.", "дн."),
+        "uk": ("дн.", "дн."),
+        "de": ("Tag", "Tage"),
+        "lb": ("Dag", "Deeg"),
+        "pt": ("dia", "dias"),
+        "it": ("giorno", "giorni"),
+        "es": ("día", "días"),
+    }.get(code, ("day", "days"))
+    return singular if count == 1 else plural
 
 
 def humanize_days(days: int, lang: str) -> str:

@@ -13,7 +13,13 @@ from custom_components.calendar_nevermiss_plus.const import (
     Outcome,
     unsupported_storage_issue_id,
 )
-from custom_components.calendar_nevermiss_plus.models import LedgerEntry, MissedNotice, NotifierState, PendingItem, event_key
+from custom_components.calendar_nevermiss_plus.models import (
+    LedgerEntry,
+    MissedNotice,
+    NotifierState,
+    PendingItem,
+    event_key,
+)
 from custom_components.calendar_nevermiss_plus.store import storage_key
 from freezegun.api import FrozenDateTimeFactory
 import pytest
@@ -194,7 +200,9 @@ async def test_setup_retried_after_an_unreadable_store_starts_normally(
     entry = make_entry()
     entry.add_to_hass(hass)
 
-    with patch("custom_components.calendar_nevermiss_plus.store._VersionedStore.async_load", side_effect=OSError("busy")):
+    with patch(
+        "custom_components.calendar_nevermiss_plus.store._VersionedStore.async_load", side_effect=OSError("busy")
+    ):
         assert not await hass.config_entries.async_setup(entry.entry_id)
     assert entry.state is ConfigEntryState.SETUP_RETRY
 

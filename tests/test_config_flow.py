@@ -1665,9 +1665,7 @@ async def test_multiple_title_profiles(hass: HomeAssistant) -> None:
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {**values, "include_pattern": "["})
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {"include_pattern": "invalid_include_pattern"}
-    result = await hass.config_entries.flow.async_configure(
-        result["flow_id"], {**values, "include_pattern": "sport"}
-    )
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {**values, "include_pattern": "sport"})
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "already_configured"
     assert len(hass.config_entries.async_entries(DOMAIN)) == 2

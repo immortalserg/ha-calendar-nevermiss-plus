@@ -6,7 +6,11 @@ from typing import Any
 from unittest.mock import patch
 
 from custom_components.calendar_nevermiss_plus import calendar_reader
-from custom_components.calendar_nevermiss_plus.calendar_reader import CalendarReadError, async_read_events, calendar_name
+from custom_components.calendar_nevermiss_plus.calendar_reader import (
+    CalendarReadError,
+    async_read_events,
+    calendar_name,
+)
 import pytest
 
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse

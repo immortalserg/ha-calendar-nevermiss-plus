@@ -591,8 +591,10 @@ class NotifierConfig:  # pylint: disable=too-many-instance-attributes
             past_text=_as_text(options.get(CONF_PAST_TEXT), defaults.past),
             missed_text=_as_text(options.get(CONF_MISSED_TEXT), defaults.missed),
             titles=TitleRules.from_options(
-                options.get(CONF_HIDDEN_WORDS), options.get(CONF_HIDDEN_PATTERN), options.get(CONF_REPLACEMENTS),
-                data.get(CONF_INCLUDE_PATTERN)
+                options.get(CONF_HIDDEN_WORDS),
+                options.get(CONF_HIDDEN_PATTERN),
+                options.get(CONF_REPLACEMENTS),
+                data.get(CONF_INCLUDE_PATTERN),
             ),
         )
 
