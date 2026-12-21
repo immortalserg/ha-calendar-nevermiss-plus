@@ -7,8 +7,8 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from custom_components.calendar_nevermiss.const import DOMAIN, KindMode, Outcome
-from custom_components.calendar_nevermiss.models import (
+from custom_components.calendar_nevermiss_plus.const import DOMAIN, KindMode, Outcome
+from custom_components.calendar_nevermiss_plus.models import (
     AllDayRule,
     CalendarEventData,
     DefaultTexts,

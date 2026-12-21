@@ -5,7 +5,7 @@ This file is kept in step with the `ha-dev-environment` Copier template by `copi
 ## The repository
 
 - A Home Assistant custom integration generated from the `ha-dev-environment` Copier template. The project variables are in `.copier-answers.yml`.
-- Integration code: `custom_components/calendar_nevermiss/`. The folder name must stay exactly the domain: the release zips it under that name.
+- Integration code: `custom_components/calendar_nevermiss_plus/`. The folder name must stay exactly the domain: the release zips it under that name.
 - No bundled API client: a single `integration` lint and test scope.
 - Tests in `tests/`. Design notes in `docs/`: `docs/architecture.md`, and `docs/design/<feature>.md` for a sizeable feature.
 - The Home Assistant version that matters is the `homeassistant` pin in `pyproject.toml`. Check the developer documentation (developers.home-assistant.io) and the core source for it rather than relying on memory: APIs change between releases.

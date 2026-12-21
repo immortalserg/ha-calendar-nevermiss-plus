@@ -1,4 +1,4 @@
-"""Actions of the Calendar NeverMiss integration.
+"""Actions of the Calendar NeverMiss Plus integration.
 
 The four actions are registered once, in ``async_setup``, so they exist whether or not a notifier is loaded; each one
 looks its notifier up and raises a translated ``ServiceValidationError`` when it cannot be used. The work itself is done

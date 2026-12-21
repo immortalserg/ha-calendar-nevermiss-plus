@@ -1,4 +1,4 @@
-"""Data models of the Calendar NeverMiss integration.
+"""Data models of the Calendar NeverMiss Plus integration.
 
 Dataclasses, (de)serialisation of the persisted state, parsing of the ``calendar.get_events`` response and the event
 key. Pure module: it imports nothing from Home Assistant.
@@ -28,6 +28,7 @@ from .const import (
     CONF_GROUP,
     CONF_HIDDEN_PATTERN,
     CONF_HIDDEN_WORDS,
+    CONF_INCLUDE_PATTERN,
     CONF_MISSED_ENABLED,
     CONF_MISSED_EXPIRY_MINUTES,
     CONF_MISSED_TEXT,
@@ -590,7 +591,8 @@ class NotifierConfig:  # pylint: disable=too-many-instance-attributes
             past_text=_as_text(options.get(CONF_PAST_TEXT), defaults.past),
             missed_text=_as_text(options.get(CONF_MISSED_TEXT), defaults.missed),
             titles=TitleRules.from_options(
-                options.get(CONF_HIDDEN_WORDS), options.get(CONF_HIDDEN_PATTERN), options.get(CONF_REPLACEMENTS)
+                options.get(CONF_HIDDEN_WORDS), options.get(CONF_HIDDEN_PATTERN), options.get(CONF_REPLACEMENTS),
+                data.get(CONF_INCLUDE_PATTERN)
             ),
         )
 

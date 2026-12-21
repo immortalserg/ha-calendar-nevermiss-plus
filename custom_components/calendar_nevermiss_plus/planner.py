@@ -1,4 +1,4 @@
-"""Planning of the reminder steps of the Calendar NeverMiss integration.
+"""Planning of the reminder steps of the Calendar NeverMiss Plus integration.
 
 The window of the calendar to read, the steps of each event, the status of an event and the choice of the text. Pure
 module: it imports nothing from Home Assistant; the time zone and the current time are arguments.

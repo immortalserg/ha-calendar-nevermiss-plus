@@ -13,7 +13,7 @@ scene: !include scenes.yaml
 logger:
   default: warning
   logs:
-    custom_components.calendar_nevermiss: debug
+    custom_components.calendar_nevermiss_plus: debug
     aiohttp_fast_zlib: error
     asyncio: error
     habluetooth.manager: critical

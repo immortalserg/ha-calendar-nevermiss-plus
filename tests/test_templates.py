@@ -2,7 +2,7 @@
 
 from datetime import UTC, date, datetime, timedelta
 
-from custom_components.calendar_nevermiss.templates import (
+from custom_components.calendar_nevermiss_plus.templates import (
     ERROR_INVALID_TEMPLATE,
     ERROR_UNKNOWN_MARKER,
     KNOWN_MARKERS,
@@ -16,7 +16,7 @@ from custom_components.calendar_nevermiss.templates import (
     truncate,
     validate_template,
 )
-from custom_components.calendar_nevermiss.titles import TitleRules
+from custom_components.calendar_nevermiss_plus.titles import TitleRules
 import pytest
 
 from .helpers import TZ, make_event

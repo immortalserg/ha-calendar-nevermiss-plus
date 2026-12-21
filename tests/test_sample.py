@@ -5,21 +5,21 @@ from types import MappingProxyType
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from custom_components.calendar_nevermiss.const import (
+from custom_components.calendar_nevermiss_plus.const import (
     MESSAGE_MAX_LEN,
     TEST_CHOICE_BACK,
     TEST_CHOICE_MISSED,
     TITLE_MAX_LEN,
     KindMode,
 )
-from custom_components.calendar_nevermiss.models import AllDayRule, ReminderRule, SampleLabels
-from custom_components.calendar_nevermiss.sample import (
+from custom_components.calendar_nevermiss_plus.models import AllDayRule, ReminderRule, SampleLabels
+from custom_components.calendar_nevermiss_plus.sample import (
     SampleMessage,
     sample_choices,
     sample_event,
     sample_messages,
 )
-from custom_components.calendar_nevermiss.titles import TitleRules
+from custom_components.calendar_nevermiss_plus.titles import TitleRules
 import pytest
 
 from .helpers import TZ, make_config

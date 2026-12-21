@@ -9,9 +9,9 @@ code is seen once, through the flow, on the field that shows it.
 from collections.abc import Awaitable, Callable
 from typing import Any, NamedTuple
 
-from custom_components.calendar_nevermiss.const import DOMAIN, EVENT_EXPIRED, EVENT_FAILED, EVENT_SENT
-from custom_components.calendar_nevermiss.models import MissedNotice, NotifierState, event_key
-from custom_components.calendar_nevermiss.store import storage_key
+from custom_components.calendar_nevermiss_plus.const import DOMAIN, EVENT_EXPIRED, EVENT_FAILED, EVENT_SENT
+from custom_components.calendar_nevermiss_plus.models import MissedNotice, NotifierState, event_key
+from custom_components.calendar_nevermiss_plus.store import storage_key
 from freezegun.api import FrozenDateTimeFactory
 import probatio
 import pytest

@@ -1,5 +1,5 @@
 {
-  "name": "Calendar NeverMiss",
+  "name": "Calendar NeverMiss Plus",
   "dockerFile": "./Dockerfile",
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {

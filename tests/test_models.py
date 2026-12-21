@@ -4,7 +4,7 @@ from datetime import UTC, date, datetime, time, timedelta
 import logging
 from typing import Any
 
-from custom_components.calendar_nevermiss.const import (
+from custom_components.calendar_nevermiss_plus.const import (
     CONF_ALL_DAY_IGNORED_LOG,
     CONF_ALL_DAY_MODE,
     CONF_ALL_DAY_REMINDERS,
@@ -30,7 +30,7 @@ from custom_components.calendar_nevermiss.const import (
     KindMode,
     Outcome,
 )
-from custom_components.calendar_nevermiss.models import (
+from custom_components.calendar_nevermiss_plus.models import (
     STEP_ALL_DAY,
     STEP_TIMED,
     AllDayRule,
@@ -55,14 +55,14 @@ from custom_components.calendar_nevermiss.models import (
     step_kind,
     strip_defaults,
 )
-from custom_components.calendar_nevermiss.titles import Replacement, TitleRules
+from custom_components.calendar_nevermiss_plus.titles import Replacement, TitleRules
 import pytest
 
 from .helpers import CALENDAR, DEFAULT_TEXTS, TZ, load_fixture, make_config, make_event
 
 ENTRY_DATA = {CONF_CALENDAR_ENTITY: CALENDAR}
 NOW = datetime(2027, 3, 10, 12, 0, tzinfo=UTC)
-DOMAIN_KEY = "component.calendar_nevermiss.common."
+DOMAIN_KEY = "component.calendar_nevermiss_plus.common."
 
 
 def _from_entry(options: dict[str, Any]) -> NotifierConfig:
@@ -93,8 +93,8 @@ def test_default_texts_and_labels_come_from_the_translations_with_a_fallback() -
     labels = {f"{DOMAIN_KEY}{key}": f"word {key}" for key in TEST_LABEL_KEYS}
     del labels[f"{DOMAIN_KEY}test_label_missed"]
 
-    texts = DefaultTexts.from_translations(flat, "calendar_nevermiss")
-    sample = SampleLabels.from_translations(labels, "calendar_nevermiss")
+    texts = DefaultTexts.from_translations(flat, "calendar_nevermiss_plus")
+    sample = SampleLabels.from_translations(labels, "calendar_nevermiss_plus")
 
     assert (texts.reminder_before, texts.missed, texts.test_title) == ("reminder_before", "missed", "title")
     assert texts.past == MISSING_TEXT_FALLBACK

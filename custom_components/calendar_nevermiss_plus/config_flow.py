@@ -1,4 +1,4 @@
-"""Config flow and options flow of the Calendar NeverMiss integration.
+"""Config flow and options flow of the Calendar NeverMiss Plus integration.
 
 The config flow has one step: the calendar and the recipients; every other option takes its default at setup. The
 options flow opens on a menu of six pages (general, timed events, all-day events, hidden events, word replacements,
@@ -10,6 +10,8 @@ module only adds what needs Home Assistant (the notify entities, the selectors, 
 from __future__ import annotations
 
 import contextlib
+import hashlib
+import re
 from typing import TYPE_CHECKING, Any, Final
 
 import probatio
@@ -44,6 +46,8 @@ from .const import (
     CONF_GROUP,
     CONF_HIDDEN_PATTERN,
     CONF_HIDDEN_WORDS,
+    CONF_INCLUDE_PATTERN,
+    FILTER_TEXT_MAX_LEN,
     CONF_MISSED_ENABLED,
     CONF_MISSED_EXPIRY_MINUTES,
     CONF_MISSED_TEXT,
@@ -78,7 +82,7 @@ from .models import DefaultTexts, NotifierConfig, SampleLabels, default_options,
 from .sample import sample_choices, sample_messages
 from .sender import async_send_each, recipient_name
 from .templates import KNOWN_MARKERS
-from .titles import hidden_words, replacement_list
+from .titles import compile_pattern, hidden_words, replacement_list
 from .validation import (
     FieldError,
     OptionsInvalid,
@@ -302,21 +306,36 @@ class NeverMissConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             values = _with_recipient_lists(user_input)
             found = validate_general(values)
-            if not found:
+            errors, placeholders = _form_errors(found)
+            pattern = str(values.get(CONF_INCLUDE_PATTERN) or "").strip()
+            if pattern:
+                try:
+                    compile_pattern(pattern)
+                except re.error:
+                    errors[CONF_INCLUDE_PATTERN] = "invalid_include_pattern"
+                if len(pattern) > FILTER_TEXT_MAX_LEN:
+                    errors[CONF_INCLUDE_PATTERN] = "invalid_include_pattern"
+            if not errors:
                 calendar: str = values[CONF_CALENDAR_ENTITY]
-                await self.async_set_unique_id(calendar)
+                unique_id = calendar
+                data = {CONF_CALENDAR_ENTITY: calendar}
+                if pattern:
+                    unique_id = f"{calendar}:{hashlib.sha256(pattern.encode()).hexdigest()}"
+                    data[CONF_INCLUDE_PATTERN] = pattern
+                await self.async_set_unique_id(unique_id)
                 self._abort_if_unique_id_configured()
                 state = self.hass.states.get(calendar)
+                title = state.name if state is not None else calendar
                 return self.async_create_entry(
-                    title=state.name if state is not None else calendar,
-                    data={CONF_CALENDAR_ENTITY: calendar},
+                    title=f"{title} — {pattern}" if pattern else title,
+                    data=data,
                     options={key: values[key] for key in _RECIPIENT_KEYS},
                 )
-            errors, placeholders = _form_errors(found)
 
         schema = probatio.Schema(
             {
                 probatio.Required(CONF_CALENDAR_ENTITY): EntitySelector(EntitySelectorConfig(domain=CALENDAR_DOMAIN)),
+                probatio.Optional(CONF_INCLUDE_PATTERN): TextSelector(),
                 probatio.Required(CONF_RECIPIENTS): _RECIPIENT_SELECTOR,
                 probatio.Optional(CONF_FALLBACK_RECIPIENTS): _RECIPIENT_SELECTOR,
             }

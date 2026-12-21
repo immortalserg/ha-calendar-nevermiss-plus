@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from typing import Any, NamedTuple
 
-from custom_components.calendar_nevermiss.const import (
+from custom_components.calendar_nevermiss_plus.const import (
     CONF_ALL_DAY_MODE,
     CONF_ALL_DAY_REMINDERS,
     CONF_EXPIRY_MINUTES,
@@ -29,8 +29,8 @@ from custom_components.calendar_nevermiss.const import (
     TEXT_MAX_LEN,
     KindMode,
 )
-from custom_components.calendar_nevermiss.models import AllDayRule, ReminderRule
-from custom_components.calendar_nevermiss.validation import (
+from custom_components.calendar_nevermiss_plus.models import AllDayRule, ReminderRule
+from custom_components.calendar_nevermiss_plus.validation import (
     ERROR_DUPLICATE_DAYS,
     ERROR_DUPLICATE_OFFSET,
     ERROR_EMPTY_SEARCH,

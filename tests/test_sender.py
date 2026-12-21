@@ -4,10 +4,10 @@ import asyncio
 from typing import Any
 from unittest.mock import patch
 
-from custom_components.calendar_nevermiss import sender
-from custom_components.calendar_nevermiss.catchup import SendResult
-from custom_components.calendar_nevermiss.const import STATE_MAX_LEN
-from custom_components.calendar_nevermiss.sender import async_send, async_send_each, recipient_name
+from custom_components.calendar_nevermiss_plus import sender
+from custom_components.calendar_nevermiss_plus.catchup import SendResult
+from custom_components.calendar_nevermiss_plus.const import STATE_MAX_LEN
+from custom_components.calendar_nevermiss_plus.sender import async_send, async_send_each, recipient_name
 import pytest
 
 from homeassistant.components.notify import NotifyEntityFeature

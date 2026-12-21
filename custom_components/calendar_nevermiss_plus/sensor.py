@@ -1,4 +1,4 @@
-"""Sensors of the Calendar NeverMiss integration: the queue, the last error and the last success.
+"""Sensors of the Calendar NeverMiss Plus integration: the queue, the last error and the last success.
 
 The sensors only read the snapshot of the coordinator; they never call the calendar or a notify service.
 """

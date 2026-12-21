@@ -1,6 +1,6 @@
 """Persistence of the notifier state (Store, schema v1).
 
-One file per config entry, ``.storage/calendar_nevermiss.<entry_id>``. The content is the ``NotifierState.to_dict`` form;
+One file per config entry, ``.storage/calendar_nevermiss_plus.<entry_id>``. The content is the ``NotifierState.to_dict`` form;
 the schema version lives in the Store envelope.
 """
 
@@ -33,7 +33,7 @@ def storage_key(entry_id: str) -> str:
         entry_id (str): The id of the config entry.
 
     Returns:
-        str: The key, ``calendar_nevermiss.<entry_id>``.
+        str: The key, ``calendar_nevermiss_plus.<entry_id>``.
 
     """
     return f"{DOMAIN}.{entry_id}"

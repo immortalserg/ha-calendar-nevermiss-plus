@@ -4,7 +4,7 @@ run_now:
       required: false
       selector:
         config_entry:
-          integration: calendar_nevermiss
+          integration: calendar_nevermiss_plus
 
 resend:
   fields:
@@ -12,7 +12,7 @@ resend:
       required: true
       selector:
         config_entry:
-          integration: calendar_nevermiss
+          integration: calendar_nevermiss_plus
     event_key:
       required: true
       example: "3f2a9c1b7d5e4a60"
@@ -37,7 +37,7 @@ clear_queue:
       required: true
       selector:
         config_entry:
-          integration: calendar_nevermiss
+          integration: calendar_nevermiss_plus
 
 test_notification:
   fields:
@@ -45,4 +45,4 @@ test_notification:
       required: true
       selector:
         config_entry:
-          integration: calendar_nevermiss
+          integration: calendar_nevermiss_plus

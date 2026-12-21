@@ -4,8 +4,8 @@ import logging
 import re
 from unittest.mock import AsyncMock, patch
 
-from custom_components.calendar_nevermiss import i18n
-from custom_components.calendar_nevermiss.const import (
+from custom_components.calendar_nevermiss_plus import i18n
+from custom_components.calendar_nevermiss_plus.const import (
     DEFAULT_TEXT_KEYS,
     DOMAIN,
     DURATION_PLACEHOLDER,
@@ -16,8 +16,8 @@ from custom_components.calendar_nevermiss.const import (
     TK_TEST_LABEL_TIMED_AFTER,
     TK_TEST_LABEL_TIMED_BEFORE,
 )
-from custom_components.calendar_nevermiss.i18n import async_load_default_texts, async_load_sample_labels
-from custom_components.calendar_nevermiss.templates import KNOWN_MARKERS, MISSED_MARKERS, validate_template
+from custom_components.calendar_nevermiss_plus.i18n import async_load_default_texts, async_load_sample_labels
+from custom_components.calendar_nevermiss_plus.templates import KNOWN_MARKERS, MISSED_MARKERS, validate_template
 import pytest
 
 from homeassistant.core import HomeAssistant

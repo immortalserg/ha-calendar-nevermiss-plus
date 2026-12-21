@@ -1,4 +1,4 @@
-"""State machine of the Calendar NeverMiss integration: reconcile, expiry, catch-up, notices and results.
+"""State machine of the Calendar NeverMiss Plus integration: reconcile, expiry, catch-up, notices and results.
 
 Every function takes the state, the configuration and the current time, changes the state in place and returns what
 happened as transitions; nothing here reads the clock, calls Home Assistant or sends anything. Pure module: it imports

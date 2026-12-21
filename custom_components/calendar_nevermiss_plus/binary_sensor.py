@@ -1,4 +1,4 @@
-"""Binary sensor of the Calendar NeverMiss integration: a send problem.
+"""Binary sensor of the Calendar NeverMiss Plus integration: a send problem.
 
 It is on while at least one queued step or notice has failed to be sent and is still being retried.
 """

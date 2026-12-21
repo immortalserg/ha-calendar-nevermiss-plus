@@ -5,7 +5,7 @@ type: Bug
 body:
   - type: markdown
     attributes:
-      value: "**Warning:** Calendar NeverMiss requires Home Assistant 2026.11.0 or later. Reports from older versions cannot be handled."
+      value: "**Warning:** Calendar NeverMiss Plus requires Home Assistant 2026.11.0 or later. Reports from older versions cannot be handled."
   - type: input
     attributes:
       label: Home Assistant version
@@ -14,7 +14,7 @@ body:
       required: true
   - type: input
     attributes:
-      label: Calendar NeverMiss version
+      label: Calendar NeverMiss Plus version
       description: Please specify your integration version.
     validations:
       required: true

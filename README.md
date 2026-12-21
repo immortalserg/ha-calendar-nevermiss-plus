@@ -1,11 +1,13 @@
-# Calendar NeverMiss
+# Calendar NeverMiss Plus
+
+Independent MIT-licensed fork of [Calendar NeverMiss](https://github.com/bastgau/ha-calendar-nevermiss) by Bastien Gautier. Original copyright and license are retained. The Plus integration uses a separate domain and can be installed alongside the original (avoid configuring overlapping notifications).
 
 [![Maintainer: bastgau](https://img.shields.io/badge/maintainer-bastgau-orange?logo=github&logoColor=%23959da5&labelColor=%232d333a)](https://github.com/bastgau)
 [![Made with Python](https://img.shields.io/badge/Made_with-Python-blue?style=flat&logo=python&logoColor=%23959da5&labelColor=%232d333a)](https://www.python.org/)
 [![Made for Home Assistant](https://img.shields.io/badge/Made_for-Homeassistant-blue?style=flat&logo=homeassistant&logoColor=%23959da5&labelColor=%232d333a)](https://www.home-assistant.io/)
-[![GitHub Release](https://img.shields.io/github/v/release/bastgau/ha-calendar-nevermiss?logo=github&logoColor=%23959da5&labelColor=%232d333a&color=%230e80c0)](https://github.com/bastgau/ha-calendar-nevermiss/releases)
-[![HACS validation](https://github.com/bastgau/ha-calendar-nevermiss/actions/workflows/validate-for-hacs.yml/badge.svg)](https://github.com/bastgau/ha-calendar-nevermiss/actions/workflows/validate-for-hacs.yml)
-[![HASSFEST validation](https://github.com/bastgau/ha-calendar-nevermiss/actions/workflows/validate-with-hassfest.yml/badge.svg)](https://github.com/bastgau/ha-calendar-nevermiss/actions/workflows/validate-with-hassfest.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/immortalserg/ha-calendar-nevermiss-plus?logo=github&logoColor=%23959da5&labelColor=%232d333a&color=%230e80c0)](https://github.com/immortalserg/ha-calendar-nevermiss-plus/releases)
+[![HACS validation](https://github.com/immortalserg/ha-calendar-nevermiss-plus/actions/workflows/validate-for-hacs.yml/badge.svg)](https://github.com/immortalserg/ha-calendar-nevermiss-plus/actions/workflows/validate-for-hacs.yml)
+[![HASSFEST validation](https://github.com/immortalserg/ha-calendar-nevermiss-plus/actions/workflows/validate-with-hassfest.yml/badge.svg)](https://github.com/immortalserg/ha-calendar-nevermiss-plus/actions/workflows/validate-with-hassfest.yml)
 
 Notify calendar events with reminders, retry and catch-up
 
@@ -15,34 +17,35 @@ Notify calendar events with reminders, retry and catch-up
 
 1. Add this repository as a custom repository to HACS:
 
-[![Add Repository](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=bastgau&repository=ha-calendar-nevermiss&category=Integration)
+[![Add Repository](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=immortalserg&repository=ha-calendar-nevermiss-plus&category=Integration)
 
 2. Use HACS to install the integration.
 3. Restart Home Assistant.
 4. Set up the integration using the UI:
 
-[![Add Integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=calendar_nevermiss)
+[![Add Integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=calendar_nevermiss_plus)
 
 ### Manual Installation
 
 1. Download the integration files from the GitHub repository.
-2. Place the `calendar_nevermiss` folder in the `custom_components` directory of Home Assistant.
+2. Place the `calendar_nevermiss_plus` folder in the `custom_components` directory of Home Assistant.
 3. Restart Home Assistant.
 4. Set up the integration using the UI:
 
-[![Add Integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=calendar_nevermiss)
+[![Add Integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=calendar_nevermiss_plus)
 
 ## Configuration
 
 ### What it does
 
-Calendar NeverMiss watches a Home Assistant calendar and sends reminders about its events to notify entities, through the `notify.send_message` action. An event can get several reminders, for example 15 minutes before and at the start. A reminder that fails is retried every minute until it expires. After Home Assistant or the calendar was unavailable, the reminders that became due in the meantime are caught up. When the start of an event could not be notified to someone, a "missed" notice tells them afterwards, and optional fallback recipients are told at once. One configured calendar is called a notifier, and each calendar entity can have one notifier. Any `calendar.*` entity works: the integration reads it with the `calendar.get_events` action and needs no account of its own.
+Calendar NeverMiss Plus watches a Home Assistant calendar and sends reminders about its events to notify entities, through the `notify.send_message` action. An event can get several reminders, for example 15 minutes before and at the start. A reminder that fails is retried every minute until it expires. After Home Assistant or the calendar was unavailable, the reminders that became due in the meantime are caught up. When the start of an event could not be notified to someone, a "missed" notice tells them afterwards, and optional fallback recipients are told at once. One configured calendar is called a notifier, and each calendar entity can have multiple independent notifier profiles. Any `calendar.*` entity works: the integration reads it with the `calendar.get_events` action and needs no account of its own.
 
 ### Add a notifier
 
-Go to Settings > Devices & services > Add integration > Calendar NeverMiss. One form asks for:
+Go to Settings > Devices & services > Add integration > Calendar NeverMiss Plus. One form asks for:
 
-- **Calendar**: the calendar entity to watch. Adding a calendar that already has a notifier is refused.
+- **Calendar**: the calendar entity to watch. Use a different title inclusion pattern to create another profile for the same calendar.
+- **Title inclusion pattern (optional)**: case-insensitive Python regex, e.g. `dentist|дантист|dentiste`. Only matching titles are notified. Leave blank for all titles. Create separate profiles with different patterns and then set independent recipients, reminders and texts in their options. Overlapping profiles send independently; use the Hide events page to exclude matches from a general profile.
 - **Recipients** (required): the notify entities that receive the reminders, picked from the entity list (for example `notify.mobile_app_pixel`, shown by its name): pick one, then add the next. It is the same list as the targets of the `notify.send_message` action in an automation; nothing can be typed. With no notify entity at all the notifier cannot be added: set one up first (for example the mobile app).
 - **Fallback recipients** (optional): notify entities that are told at once when a recipient could not be notified of the start of an event, picked from the same list. An entity cannot be both a recipient and a fallback recipient.
 
@@ -50,7 +53,7 @@ Every other setting takes its default value (see [Default values](#default-value
 
 ### Options
 
-Open the notifier in Settings > Devices & services > Calendar NeverMiss and choose **Configure**. A menu opens with eight entries: General, Reminders - Timed events, Reminders - All-day events, Hide events, Replace words, Texts, Test a reminder and Save (in French: Général, Rappels - Événements horaires, Rappels - Événements de journée entière, Masquer des événements, Remplacer des mots, Textes, Tester un rappel, Enregistrer). Open any page, in any order: once its values are accepted you come back to the menu. Nothing is saved until you choose **Save**; closing the dialog before that discards the changes. After saving, the notifier reloads, and its queue of pending reminders is kept.
+Open the notifier in Settings > Devices & services > Calendar NeverMiss Plus and choose **Configure**. A menu opens with eight entries: General, Reminders - Timed events, Reminders - All-day events, Hide events, Replace words, Texts, Test a reminder and Save (in French: Général, Rappels - Événements horaires, Rappels - Événements de journée entière, Masquer des événements, Remplacer des mots, Textes, Tester un rappel, Enregistrer). Open any page, in any order: once its values are accepted you come back to the menu. Nothing is saved until you choose **Save**; closing the dialog before that discards the changes. After saving, the notifier reloads, and its queue of pending reminders is kept.
 
 Some rules span two pages, so the order of the edits matters in two cases. To turn on missed notices, first tick the reminder at the start (timed events) and the reminder on the day (all-day events) on each reminder page that is notified, then turn the option on in General. To swap which kind of event is ignored, first set the other kind back to notify. If the saved options already break one of these rules, **Save** opens the page to fix, with the error shown.
 
@@ -172,7 +175,7 @@ Write `{{` and `}}` for a literal brace. An unknown marker or an unbalanced brac
 
 #### 7. Test a reminder
 
-Choose a reminder in the list and submit: its message is sent at once to the recipients, built with a fictitious event named "Test event" ("Événement de test" in French) placed so that the reminder is due now. The list holds the reminders of the kinds of event that are notified (for example "Timed events: 15min before", "All-day events: reminder on the day") and, when missed notices are on, the missed notice, which also goes to the fallback recipients. The values of the dialog are used even if they are not saved yet, so you can edit a text, test it, then save. Nothing is recorded: the queue and the history of sent reminders do not change, and no event is fired. The result lists each notify entity with `ok` or the error; `ok` means the entity accepted the message, not necessarily that it reached the device. Then choose "Test another reminder" or "Back to the menu"; to leave the page without sending, choose "Back to the menu, send nothing" in the list. Word replacements apply to the test, as to any message (visible only if one matches "Test event"); hiding does not, so the chosen reminder is always sent. The `calendar_nevermiss.test_notification` action still sends its generic test message.
+Choose a reminder in the list and submit: its message is sent at once to the recipients, built with a fictitious event named "Test event" ("Événement de test" in French) placed so that the reminder is due now. The list holds the reminders of the kinds of event that are notified (for example "Timed events: 15min before", "All-day events: reminder on the day") and, when missed notices are on, the missed notice, which also goes to the fallback recipients. The values of the dialog are used even if they are not saved yet, so you can edit a text, test it, then save. Nothing is recorded: the queue and the history of sent reminders do not change, and no event is fired. The result lists each notify entity with `ok` or the error; `ok` means the entity accepted the message, not necessarily that it reached the device. Then choose "Test another reminder" or "Back to the menu"; to leave the page without sending, choose "Back to the menu, send nothing" in the list. Word replacements apply to the test, as to any message (visible only if one matches "Test event"); hiding does not, so the chosen reminder is always sent. The `calendar_nevermiss_plus.test_notification` action still sends its generic test message.
 
 #### Default values
 
@@ -228,13 +231,13 @@ A `step_id` names a reminder: `o` and the offset in minutes for a timed event, h
 
 ### Actions
 
-- `calendar_nevermiss.run_now`: reads the calendar and sends what is due now, without waiting for the next minute. Field `config_entry_id` (optional): the notifier; every loaded notifier when left empty. Nothing happens for a notifier that is already running a pass.
-- `calendar_nevermiss.resend`: forgets that a reminder was handled, so that it is sent again if it is still due (before its expiry, with its event still in the calendar), then runs a pass. Fields: `config_entry_id` (required), `event_key` (required), `step_id` (required, for example `o-15` or `d0`), `recipient` (optional, the notify entity id, for example `notify.mobile_app_pixel`; every recipient when left empty). It fails with "Nothing to resend" when no record of that reminder exists.
-- `calendar_nevermiss.clear_queue`: removes every pending reminder and every missed notice of a notifier. The reminders removed are not queued again by later reads (`resend` can still bring back one that is due). Field: `config_entry_id` (required).
-- `calendar_nevermiss.test_notification`: sends a test message to every recipient and fallback recipient, outside the queue, and returns the result for each one. Field: `config_entry_id` (required). Response: `results`, mapping each notify entity id to `ok` or to the error.
+- `calendar_nevermiss_plus.run_now`: reads the calendar and sends what is due now, without waiting for the next minute. Field `config_entry_id` (optional): the notifier; every loaded notifier when left empty. Nothing happens for a notifier that is already running a pass.
+- `calendar_nevermiss_plus.resend`: forgets that a reminder was handled, so that it is sent again if it is still due (before its expiry, with its event still in the calendar), then runs a pass. Fields: `config_entry_id` (required), `event_key` (required), `step_id` (required, for example `o-15` or `d0`), `recipient` (optional, the notify entity id, for example `notify.mobile_app_pixel`; every recipient when left empty). It fails with "Nothing to resend" when no record of that reminder exists.
+- `calendar_nevermiss_plus.clear_queue`: removes every pending reminder and every missed notice of a notifier. The reminders removed are not queued again by later reads (`resend` can still bring back one that is due). Field: `config_entry_id` (required).
+- `calendar_nevermiss_plus.test_notification`: sends a test message to every recipient and fallback recipient, outside the queue, and returns the result for each one. Field: `config_entry_id` (required). Response: `results`, mapping each notify entity id to `ok` or to the error.
 
 ```yaml
-action: calendar_nevermiss.test_notification
+action: calendar_nevermiss_plus.test_notification
 data:
   config_entry_id: YOUR_ENTRY_ID
 response_variable: test
@@ -246,16 +249,16 @@ An action given an unknown notifier, or one that is not loaded, fails with an er
 
 The integration fires these events on the Home Assistant event bus; you can use them as triggers in automations. Every event carries `entry_id`, `calendar_entity_id`, `event_key`, `event_name`, `step_id`, `recipient` and `kind` (`step` for a reminder, `missed` for a missed notice, whose `step_id` is that of the start reminder).
 
-- `calendar_nevermiss_sent`: a reminder or a missed notice was delivered. Extra key: `attempts` (number of attempts, this one included).
-- `calendar_nevermiss_failed`: a send failed and will be retried. Extra keys: `attempts`, `error` (the reason) and `expire_at` (when retrying stops, ISO format).
-- `calendar_nevermiss_expired`: a reminder or a missed notice expired without being delivered. Extra key for a reminder: `notice_created` (`true` when this expiry created missed notices).
+- `calendar_nevermiss_plus_sent`: a reminder or a missed notice was delivered. Extra key: `attempts` (number of attempts, this one included).
+- `calendar_nevermiss_plus_failed`: a send failed and will be retried. Extra keys: `attempts`, `error` (the reason) and `expire_at` (when retrying stops, ISO format).
+- `calendar_nevermiss_plus_expired`: a reminder or a missed notice expired without being delivered. Extra key for a reminder: `notice_created` (`true` when this expiry created missed notices).
 
 A grouped message fires one event per reminder or notice it carries.
 
 ```yaml
 triggers:
   - trigger: event
-    event_type: calendar_nevermiss_expired
+    event_type: calendar_nevermiss_plus_expired
     event_data:
       kind: step
       notice_created: true
@@ -263,7 +266,7 @@ triggers:
 
 ### Repair: stored data from a newer version
 
-Each notifier saves its queue in the `.storage` folder of Home Assistant, under the key `calendar_nevermiss.<entry id>`. If that data was written by a newer version of Calendar NeverMiss (for example after going back to an older version), the notifier refuses to start rather than overwrite it. The integration card shows the error, and Settings > System > Repairs shows "_name_: stored data from a newer version". You can either install the newer version again, which keeps the data, or open the repair and submit it to delete the stored data; the notifier then restarts with an empty queue. The pending reminders, the missed notices, the history of sent reminders and the time of the last read are lost: reminders that are still due may be sent again, and there is no catch-up for the time before the purge. If the notifier has started in the meantime, the repair stops and keeps the data.
+Each notifier saves its queue in the `.storage` folder of Home Assistant, under the key `calendar_nevermiss_plus.<entry id>`. If that data was written by a newer version of Calendar NeverMiss Plus (for example after going back to an older version), the notifier refuses to start rather than overwrite it. The integration card shows the error, and Settings > System > Repairs shows "_name_: stored data from a newer version". You can either install the newer version again, which keeps the data, or open the repair and submit it to delete the stored data; the notifier then restarts with an empty queue. The pending reminders, the missed notices, the history of sent reminders and the time of the last read are lost: reminders that are still due may be sent again, and there is no catch-up for the time before the purge. If the notifier has started in the meantime, the repair stops and keeps the data.
 
 If the stored data cannot be read for another reason (a disk error), Home Assistant retries the setup later. Deleting a notifier deletes its stored data.
 

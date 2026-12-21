@@ -4,9 +4,9 @@
 
 from typing import Any
 
-from custom_components.calendar_nevermiss.const import DOMAIN, ISSUE_UNSUPPORTED_STORAGE, unsupported_storage_issue_id
-from custom_components.calendar_nevermiss.models import NotifierState
-from custom_components.calendar_nevermiss.store import storage_key
+from custom_components.calendar_nevermiss_plus.const import DOMAIN, ISSUE_UNSUPPORTED_STORAGE, unsupported_storage_issue_id
+from custom_components.calendar_nevermiss_plus.models import NotifierState
+from custom_components.calendar_nevermiss_plus.store import storage_key
 from freezegun.api import FrozenDateTimeFactory
 import pytest
 from pytest_homeassistant.common import MockConfigEntry

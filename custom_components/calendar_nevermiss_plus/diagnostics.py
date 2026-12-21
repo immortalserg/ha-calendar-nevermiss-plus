@@ -1,4 +1,4 @@
-"""Diagnostics of the Calendar NeverMiss integration.
+"""Diagnostics of the Calendar NeverMiss Plus integration.
 
 The report holds the configuration and the counters of the queue. The recipients and the hide and replace options (written
 from event titles) are redacted, and neither the titles of the events nor the recipient of the last error appear: they are

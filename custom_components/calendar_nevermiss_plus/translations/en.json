@@ -7,21 +7,24 @@
         "data": {
           "calendar_entity": "Calendar",
           "recipients": "Recipients",
-          "fallback_recipients": "Fallback recipients"
+          "fallback_recipients": "Fallback recipients",
+          "include_pattern": "Title inclusion pattern"
         },
         "data_description": {
-          "calendar_entity": "The calendar entity whose events are notified. One notifier per calendar.",
+          "calendar_entity": "Select the calendar. Multiple profiles may watch the same calendar with distinct inclusion patterns.",
           "recipients": "Notify entities that receive the reminders: the same list as the targets of the notify.send_message action in an automation. Pick one, then add the next.",
-          "fallback_recipients": "Optional. Notify entities told at once when a recipient could not be notified of the start of an event, picked like the recipients. An entity cannot be both a recipient and a fallback."
+          "fallback_recipients": "Optional. Notify entities told at once when a recipient could not be notified of the start of an event, picked like the recipients. An entity cannot be both a recipient and a fallback.",
+          "include_pattern": "Optional case-insensitive regular expression. Only matching event titles are notified. Empty means all titles. Overlapping profiles notify independently."
         }
       }
     },
     "error": {
       "no_recipients": "Choose at least one recipient.",
-      "fallback_overlap": "\"{service}\" is both a recipient and a fallback recipient."
+      "fallback_overlap": "\"{service}\" is both a recipient and a fallback recipient.",
+      "invalid_include_pattern": "Enter a valid regular expression of at most 200 characters."
     },
     "abort": {
-      "already_configured": "This calendar already has a notifier.",
+      "already_configured": "A profile for this calendar and inclusion pattern already exists.",
       "no_notify_entities": "No notify entity exists. Set up an integration that provides one (for example the mobile app), then add the notifier again."
     }
   },
@@ -190,7 +193,7 @@
     "default_ongoing": "Event \"{event_name}\" started {event_date} ago.",
     "default_past": "Event \"{event_name}\" has ended.",
     "default_missed": "Event \"{event_name}\" could not be notified to {missed_by}.",
-    "test_notification_title": "Calendar NeverMiss",
+    "test_notification_title": "Calendar NeverMiss Plus",
     "test_notification_message": "Test notification for {calendar_name}.",
     "test_event_name": "Test event",
     "test_label_timed_before": "Timed events: {duration} before",
@@ -221,7 +224,7 @@
   },
   "exceptions": {
     "entry_not_found": {
-      "message": "No Calendar NeverMiss notifier has the id {entry_id}."
+      "message": "No Calendar NeverMiss Plus notifier has the id {entry_id}."
     },
     "entry_not_loaded": {
       "message": "The notifier \"{title}\" is not loaded."
@@ -297,7 +300,7 @@
         "step": {
           "confirm": {
             "title": "Purge the stored data",
-            "description": "The notifier \"{title}\" cannot start: its stored data ({storage_key}) was written by a newer version of Calendar NeverMiss. Install that version again to keep the data, or submit to delete it. The pending reminders, the missed notices and the history of sent reminders are lost, and reminders that are still due may be sent again."
+            "description": "The notifier \"{title}\" cannot start: its stored data ({storage_key}) was written by a newer version of Calendar NeverMiss Plus. Install that version again to keep the data, or submit to delete it. The pending reminders, the missed notices and the history of sent reminders are lost, and reminders that are still due may be sent again."
           }
         },
         "abort": {

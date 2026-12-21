@@ -3,9 +3,9 @@
 import re
 from typing import Any
 
-from custom_components.calendar_nevermiss import validation
-from custom_components.calendar_nevermiss.config_flow import _MENU_OPTIONS
-from custom_components.calendar_nevermiss.const import (
+from custom_components.calendar_nevermiss_plus import validation
+from custom_components.calendar_nevermiss_plus.config_flow import _MENU_OPTIONS
+from custom_components.calendar_nevermiss_plus.const import (
     ISSUE_UNSUPPORTED_STORAGE,
     ITEM_DAYS,
     ITEM_OFFSET,
@@ -18,7 +18,7 @@ from custom_components.calendar_nevermiss.const import (
     SERVICE_TEST_NOTIFICATION,
     KindMode,
 )
-from custom_components.calendar_nevermiss.sensor import SENSORS
+from custom_components.calendar_nevermiss_plus.sensor import SENSORS
 import pytest
 import yaml
 
@@ -167,7 +167,7 @@ def test_config_flow_has_one_form_with_its_errors_and_aborts(name: str) -> None:
     config = load_translation(name)["config"]
 
     assert set(config["step"]) == {"user"}
-    assert set(config["error"]) == {"no_recipients", "fallback_overlap"}
+    assert set(config["error"]) == {"no_recipients", "fallback_overlap", "invalid_include_pattern"}
     assert set(config["abort"]) == {"already_configured", "no_notify_entities"}
     assert not _placeholders(config["abort"]["no_notify_entities"])
 

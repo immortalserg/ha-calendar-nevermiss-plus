@@ -1,4 +1,4 @@
-"""Text templates of the Calendar NeverMiss integration.
+"""Text templates of the Calendar NeverMiss Plus integration.
 
 Marker validation, rendering, humanised durations and date formatting. The syntax is a simple ``{marker}`` substitution
 (no Jinja): ``{{`` and ``}}`` are literal braces. Pure module: it imports nothing from Home Assistant; the language and

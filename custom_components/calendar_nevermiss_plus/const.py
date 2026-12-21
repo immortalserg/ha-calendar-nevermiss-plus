@@ -1,4 +1,4 @@
-"""Constants, enums, defaults and limits of the Calendar NeverMiss integration.
+"""Constants, enums, defaults and limits of the Calendar NeverMiss Plus integration.
 
 Pure module: it imports nothing from Home Assistant, so it can be used (and tested) without an instance.
 """
@@ -7,7 +7,7 @@ from datetime import timedelta
 from enum import StrEnum
 from typing import Final
 
-DOMAIN: Final = "calendar_nevermiss"
+DOMAIN: Final = "calendar_nevermiss_plus"
 # Platform names; __init__.py turns them into the Platform enum.
 PLATFORMS: Final = ("sensor", "binary_sensor")
 
@@ -20,6 +20,7 @@ MINUTES_PER_DAY: Final = 24 * MINUTES_PER_HOUR
 
 # Config entry data.
 CONF_CALENDAR_ENTITY: Final = "calendar_entity"
+CONF_INCLUDE_PATTERN: Final = "include_pattern"
 
 # Config entry options.
 CONF_RECIPIENTS: Final = "recipients"
