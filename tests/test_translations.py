@@ -25,7 +25,7 @@ import yaml
 from .helpers import COMPONENT, load_translation
 
 # ``strings.json`` is asserted identical to ``en.json`` once, so only the two translations are looped.
-TRANSLATIONS = ["en", "fr"]
+TRANSLATIONS = ["en", "fr", "de", "ru", "uk", "lb", "pt", "it", "es"]
 SERVICES_YAML = COMPONENT / "services.yaml"
 ACTIONS = {SERVICE_RUN_NOW, SERVICE_RESEND, SERVICE_CLEAR_QUEUE, SERVICE_TEST_NOTIFICATION}
 # The exceptions raised by the integration, and the placeholders each message is filled with.
@@ -95,13 +95,14 @@ def test_strings_json_is_the_english_file() -> None:
     assert load_translation("strings") == load_translation("en")
 
 
-def test_french_has_the_keys_and_placeholders_of_english() -> None:
-    """The French file holds exactly the keys of the English one, each with the same placeholders."""
+@pytest.mark.parametrize("language", TRANSLATIONS[1:])
+def test_translation_has_the_keys_and_placeholders_of_english(language: str) -> None:
+    """Every translation has the English keys and placeholders."""
     english = _flatten(load_translation("en"))
-    french = _flatten(load_translation("fr"))
+    translated = _flatten(load_translation(language))
 
-    assert french.keys() == english.keys()
-    assert {path for path, text in english.items() if _placeholders(french[path]) != _placeholders(text)} == set()
+    assert translated.keys() == english.keys()
+    assert {path for path, text in english.items() if _placeholders(translated[path]) != _placeholders(text)} == set()
 
 
 @pytest.mark.parametrize("name", TRANSLATIONS)

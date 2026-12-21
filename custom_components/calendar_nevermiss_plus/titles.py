@@ -157,6 +157,7 @@ class TitleRules:
         words (tuple[str, ...]): The hidden words, normalised, non-empty and unique.
         pattern (re.Pattern[str] | None): The hidden regular expression, compiled case-insensitive; None for none.
         replacements (tuple[Replacement, ...]): The replacements, in the order of the list.
+        include (re.Pattern[str] | None): The optional positive filter of this notifier profile.
 
     """
 

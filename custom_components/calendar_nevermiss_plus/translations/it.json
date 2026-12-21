@@ -1,0 +1,363 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aggiungi profilo di notifica",
+        "description": "Scegli calendario e destinatari. Le altre opzioni si possono modificare dopo.",
+        "data": {
+          "calendar_entity": "Calendario",
+          "recipients": "Destinatari",
+          "fallback_recipients": "Destinatari di riserva",
+          "include_pattern": "Filtro del titolo"
+        },
+        "data_description": {
+          "calendar_entity": "Scegli il calendario. Puoi creare più profili con filtri diversi per lo stesso calendario.",
+          "recipients": "Seleziona le entità notify per i promemoria.",
+          "fallback_recipients": "Facoltativo. Destinatari di riserva avvisati in caso di mancata consegna all’inizio; non possono coincidere con i principali.",
+          "include_pattern": "Espressione regolare facoltativa senza distinzione di maiuscole. Solo i titoli corrispondenti sono notificati. Vuoto: tutti i titoli. I profili sovrapposti inviano separatamente."
+        }
+      }
+    },
+    "error": {
+      "no_recipients": "Scegli almeno un destinatario.",
+      "fallback_overlap": "«{service}» è sia destinatario principale sia di riserva.",
+      "invalid_include_pattern": "Inserisci un’espressione regolare valida di massimo 200 caratteri."
+    },
+    "abort": {
+      "already_configured": "Esiste già un profilo per questo calendario e filtro.",
+      "no_notify_entities": "Non ci sono entità notify. Configura un’integrazione di notifica, ad esempio l’app mobile."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni del profilo",
+        "description": "Scegli una pagina. Le modifiche valide riportano al menu. La prova usa i valori correnti. Solo Salva applica le modifiche.",
+        "menu_options": {
+          "general": "Generali",
+          "reminders": "Promemoria — Eventi con orario",
+          "all_day": "Promemoria — Eventi di tutto il giorno",
+          "hide": "Nascondi eventi",
+          "replace": "Sostituisci parole",
+          "texts": "Testi",
+          "test": "Prova un promemoria",
+          "save": "Salva"
+        }
+      },
+      "general": {
+        "title": "Generali",
+        "description": "Destinatari, durata dei tentativi e raggruppamento dei messaggi.",
+        "data": {
+          "recipients": "Destinatari",
+          "fallback_recipients": "Destinatari di riserva",
+          "expiry_minutes": "Scadenza",
+          "missed_enabled": "Avvisi di eventi persi",
+          "missed_expiry_minutes": "Validità dell’avviso di evento perso",
+          "group": "Raggruppa messaggi"
+        },
+        "data_description": {
+          "recipients": "Seleziona le entità notify. Quelle già salvate rimangono selezionate anche se indisponibili.",
+          "fallback_recipients": "Facoltativo. Destinatari di riserva avvisati in caso di mancata consegna all’inizio; non possono coincidere con i principali.",
+          "expiry_minutes": "Durata dei tentativi ogni minuto, da 6min a 7d, ad esempio 15min o 2h. Unità obbligatoria.",
+          "missed_enabled": "Avvisa se il promemoria iniziale non è consegnato. Ogni tipo attivo richiede il promemoria iniziale o del giorno. Disattivando, gli avvisi in coda vengono rimossi.",
+          "missed_expiry_minutes": "Durata dei tentativi dell’avviso di evento perso, ad esempio 12h o 1d.",
+          "group": "Raggruppa promemoria di più eventi in un messaggio per destinatario."
+        }
+      },
+      "reminders": {
+        "title": "Promemoria — Eventi con orario",
+        "description": "Scegli modalità e promemoria. Intervallo negativo prima dell’inizio, positivo dopo. Unità d/j, h, min, ad esempio -15min o -1d2h; senza unità sono minuti. Per gli avvisi di eventi persi serve il promemoria iniziale. Segnaposto: {markers}.",
+        "data": {
+          "timed_mode": "Eventi con orario",
+          "timed_ignored_log": "Registra gli eventi ignorati",
+          "start_reminder": "Promemoria all’inizio",
+          "start_text": "Testo del promemoria all’inizio",
+          "reminders": "Promemoria per eventi con orario"
+        },
+        "data_description": {
+          "timed_mode": "Notifica o ignora eventi con orario.",
+          "timed_ignored_log": "Registra eventi ignorati una volta (titolo e inizio).",
+          "start_reminder": "Invia all’inizio; obbligatorio per gli avvisi di eventi persi.",
+          "start_text": "Messaggio iniziale se la casella è selezionata. I segnaposto sono sostituiti.",
+          "reminders": "Aggiungi intervallo e testo per ogni promemoria, ad esempio -15min o -2h. Configura l’inizio a parte."
+        }
+      },
+      "all_day": {
+        "title": "Promemoria — Eventi di tutto il giorno",
+        "description": "Scegli modalità, ora e promemoria. Per i giorni precedenti indica da 1 a 7, ad esempio 1d o 2j, senza ore né minuti. Gli avvisi di eventi persi richiedono il promemoria nel giorno stesso. Segnaposto: {markers}.",
+        "data": {
+          "all_day_mode": "Eventi di tutto il giorno",
+          "all_day_ignored_log": "Registra gli eventi ignorati",
+          "all_day_time": "Ora dei promemoria di tutto il giorno",
+          "same_day_reminder": "Promemoria nel giorno dell’evento",
+          "same_day_text": "Testo del promemoria nel giorno dell’evento",
+          "all_day_reminders": "Promemoria per eventi di tutto il giorno"
+        },
+        "data_description": {
+          "all_day_mode": "Notifica o ignora eventi di tutto il giorno.",
+          "all_day_ignored_log": "Registra eventi di tutto il giorno ignorati una volta (titolo e inizio).",
+          "all_day_time": "Ora di invio dei promemoria.",
+          "same_day_reminder": "Invia il primo giorno all’ora impostata; obbligatorio per gli avvisi di eventi persi.",
+          "same_day_text": "Messaggio nel giorno dell’evento, se la casella è selezionata.",
+          "all_day_reminders": "Indica i giorni precedenti e il testo, ad esempio 1d o 2. Configura il giorno stesso a parte."
+        }
+      },
+      "hide": {
+        "title": "Nascondi eventi",
+        "description": "I titoli corrispondenti sono esclusi, inclusi i promemoria in coda. La ricerca di parole ignora maiuscole, accenti e spazi ripetuti.",
+        "data": {
+          "hidden_words": "Parole da nascondere",
+          "hidden_pattern": "Espressione regolare"
+        },
+        "data_description": {
+          "hidden_words": "Una parola o frase per campo; i campi vuoti sono ignorati.",
+          "hidden_pattern": "Espressione Python facoltativa senza distinzione di maiuscole. Vuoto mantiene solo le parole; usa espressioni semplici."
+        }
+      },
+      "replace": {
+        "title": "Sostituisci parole",
+        "description": "Sostituisce testo nei titoli dei messaggi in ordine, senza distinzione di maiuscole. Una sostituzione vuota elimina testo. Se il risultato è vuoto resta il titolo originale. I filtri usano l’originale.",
+        "data": {
+          "replacements": "Sostituzioni"
+        },
+        "data_description": {
+          "replacements": "Inserisci testo originale e sostituzione."
+        }
+      },
+      "texts": {
+        "title": "Testi",
+        "description": "Titolo e testi generali. Segnaposto: {markers}. L’avviso può usare anche {missed_by}.",
+        "data": {
+          "title_text": "Titolo",
+          "ongoing_text": "Testo di un evento già iniziato",
+          "past_text": "Testo di un evento concluso",
+          "missed_text": "Testo dell’avviso di evento perso"
+        },
+        "data_description": {
+          "title_text": "Titolo di ogni messaggio.",
+          "ongoing_text": "Usato quando l’evento è già iniziato.",
+          "past_text": "Usato quando l’evento è già terminato.",
+          "missed_text": "Inviato se non si è potuto notificare l’inizio."
+        }
+      },
+      "test": {
+        "title": "Prova un promemoria",
+        "description": "Scegli un promemoria da inviare subito con un evento fittizio. Usa i valori correnti; coda e cronologia non cambiano.",
+        "data": {
+          "reminder": "Promemoria da provare"
+        },
+        "data_description": {
+          "reminder": "Torna al menu senza inviare."
+        }
+      },
+      "test_result": {
+        "title": "Risultato della prova",
+        "description": "Prova «{reminder}». Risultati per entità:\n\n{results}\n\nok indica che l’entità ha accettato il messaggio, non la consegna al dispositivo.",
+        "menu_options": {
+          "test": "Prova un altro promemoria",
+          "init": "Torna al menu"
+        }
+      }
+    },
+    "error": {
+      "no_recipients": "Scegli almeno un destinatario.",
+      "fallback_overlap": "«{service}» è sia destinatario principale sia di riserva.",
+      "invalid_duration": "Intervallo non valido. Inserisci numero senza segno e unità, ad esempio 15min, 2h, 1d.",
+      "invalid_expiry": "L’intervallo deve essere tra {min} e {max}.",
+      "nothing_to_notify": "Non si possono ignorare entrambi i tipi di evento.",
+      "invalid_line": "Promemoria non valido: {line}. Inserisci un intervallo o numero di giorni.",
+      "invalid_offset": "L’intervallo {value} deve essere tra -7d e 7d.",
+      "invalid_days": "Il numero di giorni {value} deve essere tra 1 e 7.",
+      "duplicate_offset": "Intervallo {value} duplicato.",
+      "duplicate_days": "Numero di giorni {value} duplicato.",
+      "no_reminders": "Aggiungi almeno un promemoria.",
+      "empty_text": "Il testo non può essere vuoto.",
+      "text_too_long": "Testo troppo lungo (massimo {max} caratteri).",
+      "unknown_marker": "Segnaposto sconosciuto {marker}.",
+      "invalid_template": "Parentesi graffe non valide o sbilanciate.",
+      "missed_requires_start_reminder": "Attiva il promemoria all’inizio o disattiva gli avvisi di eventi persi.",
+      "missed_requires_day0_reminder": "Attiva il promemoria nel giorno dell’evento o disattiva gli avvisi.",
+      "missed_requires_zero_reminders": "Ogni tipo attivo richiede il promemoria iniziale.",
+      "start_in_list": "Rimuovi l’elemento e attiva il promemoria all’inizio sopra l’elenco.",
+      "same_day_in_list": "Rimuovi l’elemento e attiva il promemoria nel giorno dell’evento sopra l’elenco.",
+      "invalid_pattern": "Espressione regolare non valida: {error}.",
+      "pattern_matches_empty": "L’espressione corrisponde a un testo vuoto e può nascondere tutti gli eventi.",
+      "empty_search": "Inserisci il testo da sostituire o rimuovi l’elemento."
+    }
+  },
+  "common": {
+    "default_reminder_before": "L’evento «{event_name}» inizia tra {event_date}.",
+    "default_reminder_start": "L’evento «{event_name}» inizia ora.",
+    "default_all_day_before": "L’evento «{event_name}» è tra {event_date}.",
+    "default_all_day_start": "L’evento «{event_name}» è oggi.",
+    "default_ongoing": "L’evento «{event_name}» è iniziato {event_date} fa.",
+    "default_past": "L’evento «{event_name}» è terminato.",
+    "default_missed": "Impossibile notificare a {missed_by} l’evento «{event_name}».",
+    "test_notification_title": "Calendar NeverMiss Plus",
+    "test_notification_message": "Notifica di prova per {calendar_name}.",
+    "test_event_name": "Evento di prova",
+    "test_label_timed_before": "Eventi con orario: {duration} prima",
+    "test_label_timed_start": "Eventi con orario: all’inizio",
+    "test_label_timed_after": "Eventi con orario: {duration} dopo l’inizio",
+    "test_label_all_day_before": "Eventi di tutto il giorno: {duration} prima",
+    "test_label_all_day_same_day": "Eventi di tutto il giorno: nel giorno dell’evento",
+    "test_label_missed": "Avviso di evento perso",
+    "test_label_back": "Torna al menu senza inviare"
+  },
+  "entity": {
+    "sensor": {
+      "pending": {
+        "name": "Promemoria in attesa"
+      },
+      "last_error": {
+        "name": "Ultimo errore"
+      },
+      "last_success": {
+        "name": "Ultimo promemoria inviato"
+      }
+    },
+    "binary_sensor": {
+      "send_problem": {
+        "name": "Problema di invio"
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_found": {
+      "message": "Nessun profilo Calendar NeverMiss Plus ha l’ID {entry_id}."
+    },
+    "entry_not_loaded": {
+      "message": "Il profilo «{title}» non è caricato."
+    },
+    "nothing_to_resend": {
+      "message": "Nessun promemoria da reinviare trovato."
+    },
+    "storage_unreadable": {
+      "message": "Dati ({storage_key}) indisponibili. Home Assistant riproverà."
+    },
+    "unsupported_storage_version": {
+      "message": "Dati ({storage_key}) di una versione più recente. Installala o elimina i dati nelle riparazioni."
+    }
+  },
+  "services": {
+    "run_now": {
+      "name": "Esegui ora",
+      "description": "Leggi il calendario e invia ora i promemoria dovuti.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Profilo di notifica",
+          "description": "Scegli il profilo; vuoto avvia tutti i profili caricati."
+        }
+      }
+    },
+    "resend": {
+      "name": "Invia di nuovo un promemoria",
+      "description": "Invia di nuovo un promemoria se ancora valido.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Profilo di notifica",
+          "description": "Profilo che ha inviato il promemoria."
+        },
+        "event_key": {
+          "name": "Chiave dell’evento",
+          "description": "Chiave dell’evento dagli attributi del sensore o dagli eventi del bus."
+        },
+        "step_id": {
+          "name": "Promemoria",
+          "description": "Identificatore, ad esempio o-15 o d0."
+        },
+        "recipient": {
+          "name": "Destinatario",
+          "description": "Entità notify; vuoto indica tutti i destinatari."
+        }
+      }
+    },
+    "clear_queue": {
+      "name": "Svuota la coda",
+      "description": "Rimuovi promemoria e avvisi pendenti senza rimetterli in coda.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Profilo di notifica",
+          "description": "Profilo di cui svuotare la coda."
+        }
+      }
+    },
+    "test_notification": {
+      "name": "Invia una notifica di prova",
+      "description": "Invia una prova a tutti i destinatari principali e di riserva fuori coda.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Profilo di notifica",
+          "description": "Profilo da provare."
+        }
+      }
+    }
+  },
+  "issues": {
+    "unsupported_storage_version": {
+      "title": "{title}: dati di una versione più recente",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Elimina i dati salvati",
+            "description": "Il profilo «{title}» non si avvia: i dati ({storage_key}) provengono da una versione più recente. Installala o elimina i dati. Coda, avvisi e cronologia saranno persi; i promemoria ancora validi potrebbero essere reinviati."
+          }
+        },
+        "abort": {
+          "entry_not_found": "Questo profilo non esiste più.",
+          "not_in_error": "Il profilo si è avviato; i dati sono stati conservati."
+        }
+      }
+    }
+  },
+  "selector": {
+    "all_day_mode": {
+      "options": {
+        "ignore": "Ignora",
+        "notify": "Notifica"
+      }
+    },
+    "all_day_reminders": {
+      "fields": {
+        "days": {
+          "name": "Giorni prima",
+          "description": "Da 1 a 7 giorni prima, ad esempio 1d o 2j; senza ore o minuti."
+        },
+        "text": {
+          "name": "Testo",
+          "description": "Testo del messaggio con segnaposto."
+        }
+      }
+    },
+    "reminders": {
+      "fields": {
+        "offset": {
+          "name": "Intervallo",
+          "description": "Intervallo dall’inizio, ad esempio -15min prima o 2h dopo; d/j, h, min."
+        },
+        "text": {
+          "name": "Testo",
+          "description": "Testo del messaggio con segnaposto."
+        }
+      }
+    },
+    "replacements": {
+      "fields": {
+        "search": {
+          "name": "Testo da sostituire",
+          "description": "Ricerca nel titolo senza distinzione di maiuscole; gli spazi alle estremità contano."
+        },
+        "replace": {
+          "name": "Sostituisci con",
+          "description": "Lascia vuoto per rimuovere testo."
+        }
+      }
+    },
+    "timed_mode": {
+      "options": {
+        "ignore": "Ignora",
+        "notify": "Notifica"
+      }
+    }
+  }
+}

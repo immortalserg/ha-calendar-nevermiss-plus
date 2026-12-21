@@ -155,7 +155,7 @@ Only the messages change. Hiding, the entities, the events fired by the integrat
 - **Text of an event that already started** (ongoing) and **Text of an event that already ended** (past): used instead of the rule's text, as described above.
 - **Text of the missed notice**: the text of the missed notices. It is the only text that may use `{missed_by}`.
 
-A text left at its default value is not saved, so it keeps following the language of Home Assistant (English or French; other languages get English).
+A text left at its default value is not saved, so it keeps following the language of Home Assistant (English, French, German, Luxembourgish, Russian, Ukrainian, Portuguese, Italian or Spanish; other languages get English).
 
 Markers, written in braces:
 

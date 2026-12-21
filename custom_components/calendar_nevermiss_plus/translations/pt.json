@@ -1,0 +1,363 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adicionar perfil de avisos",
+        "description": "Escolha o calendário e os destinatários. As restantes opções podem ser alteradas depois.",
+        "data": {
+          "calendar_entity": "Calendário",
+          "recipients": "Destinatários",
+          "fallback_recipients": "Destinatários de reserva",
+          "include_pattern": "Filtro do título"
+        },
+        "data_description": {
+          "calendar_entity": "Selecione o calendário. Pode criar vários perfis com filtros distintos para o mesmo calendário.",
+          "recipients": "Selecione as entidades notify para os lembretes.",
+          "fallback_recipients": "Opcional. Destinatários de reserva avisados em caso de falha no início do evento; não podem coincidir com os principais.",
+          "include_pattern": "Expressão regular opcional sem distinção de maiúsculas. Só títulos correspondentes são notificados. Vazio: todos os títulos. Perfis sobrepostos notificam separadamente."
+        }
+      }
+    },
+    "error": {
+      "no_recipients": "Escolha pelo menos um destinatário.",
+      "fallback_overlap": "«{service}» é destinatário principal e de reserva.",
+      "invalid_include_pattern": "Introduza uma expressão regular válida com até 200 caracteres."
+    },
+    "abort": {
+      "already_configured": "Já existe um perfil para este calendário e filtro.",
+      "no_notify_entities": "Não há entidades notify. Configure uma integração de notificações, como a aplicação móvel."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções do perfil",
+        "description": "Escolha uma página. As alterações válidas regressam ao menu. O teste usa os valores atuais. Só Guardar aplica as alterações.",
+        "menu_options": {
+          "general": "Geral",
+          "reminders": "Lembretes — Eventos com horário",
+          "all_day": "Lembretes — Eventos de dia inteiro",
+          "hide": "Ocultar eventos",
+          "replace": "Substituir palavras",
+          "texts": "Textos",
+          "test": "Testar um lembrete",
+          "save": "Guardar"
+        }
+      },
+      "general": {
+        "title": "Geral",
+        "description": "Destinatários, duração das tentativas e agrupamento de mensagens.",
+        "data": {
+          "recipients": "Destinatários",
+          "fallback_recipients": "Destinatários de reserva",
+          "expiry_minutes": "Prazo de validade",
+          "missed_enabled": "Avisos de eventos perdidos",
+          "missed_expiry_minutes": "Validade do aviso de evento perdido",
+          "group": "Agrupar mensagens"
+        },
+        "data_description": {
+          "recipients": "Selecione entidades notify. As já guardadas permanecem selecionadas mesmo se indisponíveis.",
+          "fallback_recipients": "Opcional. Destinatários de reserva avisados em caso de falha no início do evento; não podem coincidir com os principais.",
+          "expiry_minutes": "Duração das tentativas a cada minuto, de 6min a 7d, por exemplo 15min ou 2h. Indique a unidade.",
+          "missed_enabled": "Avisar se o lembrete inicial não for entregue. É necessário o lembrete inicial ou do próprio dia para cada tipo ativo. Desativar elimina avisos pendentes.",
+          "missed_expiry_minutes": "Duração das tentativas de aviso de evento perdido, por exemplo 12h ou 1d.",
+          "group": "Agrupar lembretes de vários eventos numa mensagem por destinatário."
+        }
+      },
+      "reminders": {
+        "title": "Lembretes — Eventos com horário",
+        "description": "Selecione o modo e os lembretes. Intervalos negativos antes do início, positivos depois. Unidades d/j, h, min, por exemplo -15min ou -1d2h; sem unidade são minutos. O aviso de evento perdido exige lembrete inicial. Marcadores: {markers}.",
+        "data": {
+          "timed_mode": "Eventos com horário",
+          "timed_ignored_log": "Registar eventos ignorados",
+          "start_reminder": "Lembrete no início",
+          "start_text": "Texto do lembrete no início",
+          "reminders": "Lembretes de eventos com horário"
+        },
+        "data_description": {
+          "timed_mode": "Notificar ou ignorar eventos com horário.",
+          "timed_ignored_log": "Registar eventos ignorados uma vez (título e início).",
+          "start_reminder": "Enviar no início; obrigatório para avisos de eventos perdidos.",
+          "start_text": "Mensagem inicial quando a caixa está marcada. Os marcadores são substituídos.",
+          "reminders": "Adicione um intervalo e texto por lembrete, por exemplo -15min ou -2h. Configure o início separadamente."
+        }
+      },
+      "all_day": {
+        "title": "Lembretes — Eventos de dia inteiro",
+        "description": "Selecione o modo, hora e lembretes. Para dias anteriores indique entre 1 e 7, por exemplo 1d ou 2j, sem horas nem minutos. O aviso de evento perdido exige lembrete no próprio dia. Marcadores: {markers}.",
+        "data": {
+          "all_day_mode": "Eventos de dia inteiro",
+          "all_day_ignored_log": "Registar eventos ignorados",
+          "all_day_time": "Hora dos lembretes de dia inteiro",
+          "same_day_reminder": "Lembrete no próprio dia",
+          "same_day_text": "Texto do lembrete no próprio dia",
+          "all_day_reminders": "Lembretes de eventos de dia inteiro"
+        },
+        "data_description": {
+          "all_day_mode": "Notificar ou ignorar eventos de dia inteiro.",
+          "all_day_ignored_log": "Registar eventos de dia inteiro ignorados uma vez (título e início).",
+          "all_day_time": "Hora de envio dos lembretes.",
+          "same_day_reminder": "Enviar no primeiro dia à hora definida; obrigatório para avisos de eventos perdidos.",
+          "same_day_text": "Mensagem no próprio dia, quando a caixa está marcada.",
+          "all_day_reminders": "Indique os dias anteriores e o texto, por exemplo 1d ou 2. Configure o próprio dia separadamente."
+        }
+      },
+      "hide": {
+        "title": "Ocultar eventos",
+        "description": "Os títulos coincidentes são excluídos, incluindo lembretes pendentes. A pesquisa por palavras ignora maiúsculas, acentos e espaços repetidos.",
+        "data": {
+          "hidden_words": "Palavras a ocultar",
+          "hidden_pattern": "Expressão regular"
+        },
+        "data_description": {
+          "hidden_words": "Uma palavra ou expressão por campo; campos vazios são ignorados.",
+          "hidden_pattern": "Expressão Python opcional sem distinção de maiúsculas. Vazio mantém apenas as palavras. Use expressões simples."
+        }
+      },
+      "replace": {
+        "title": "Substituir palavras",
+        "description": "Substitui texto no título das mensagens pela ordem da lista, sem distinguir maiúsculas. Uma substituição vazia apaga texto. Se o resultado for vazio, mantém-se o título original. Os filtros usam o original.",
+        "data": {
+          "replacements": "Substituições"
+        },
+        "data_description": {
+          "replacements": "Indique o texto original e a substituição."
+        }
+      },
+      "texts": {
+        "title": "Textos",
+        "description": "Título e textos globais. Marcadores: {markers}. O aviso pode usar também {missed_by}.",
+        "data": {
+          "title_text": "Título",
+          "ongoing_text": "Texto de um evento já iniciado",
+          "past_text": "Texto de um evento terminado",
+          "missed_text": "Texto do aviso de evento perdido"
+        },
+        "data_description": {
+          "title_text": "Título de cada mensagem.",
+          "ongoing_text": "Usado quando o evento já começou.",
+          "past_text": "Usado quando o evento já terminou.",
+          "missed_text": "Enviado quando não foi possível notificar o início."
+        }
+      },
+      "test": {
+        "title": "Testar um lembrete",
+        "description": "Escolha um lembrete para enviar imediatamente com um evento fictício. Usa os valores atuais sem alterar a fila ou o histórico.",
+        "data": {
+          "reminder": "Lembrete a testar"
+        },
+        "data_description": {
+          "reminder": "Volte ao menu sem enviar."
+        }
+      },
+      "test_result": {
+        "title": "Resultado do teste",
+        "description": "Teste «{reminder}». Resultado por entidade:\n\n{results}\n\nok significa que a entidade aceitou a mensagem, não que chegou ao dispositivo.",
+        "menu_options": {
+          "test": "Testar outro lembrete",
+          "init": "Voltar ao menu"
+        }
+      }
+    },
+    "error": {
+      "no_recipients": "Escolha pelo menos um destinatário.",
+      "fallback_overlap": "«{service}» é destinatário principal e de reserva.",
+      "invalid_duration": "Duração inválida. Indique número sem sinal e unidade, por exemplo 15min, 2h ou 1d.",
+      "invalid_expiry": "A duração deve estar entre {min} e {max}.",
+      "nothing_to_notify": "Não é possível ignorar ambos os tipos de evento.",
+      "invalid_line": "Lembrete inválido: {line}. Indique um intervalo ou número de dias.",
+      "invalid_offset": "O intervalo {value} deve estar entre -7d e 7d.",
+      "invalid_days": "O número de dias {value} deve estar entre 1 e 7.",
+      "duplicate_offset": "Intervalo {value} duplicado.",
+      "duplicate_days": "Número de dias {value} duplicado.",
+      "no_reminders": "Adicione pelo menos um lembrete.",
+      "empty_text": "O texto não pode estar vazio.",
+      "text_too_long": "Texto demasiado longo (máximo {max} caracteres).",
+      "unknown_marker": "Marcador desconhecido {marker}.",
+      "invalid_template": "Chavetas inválidas ou desequilibradas.",
+      "missed_requires_start_reminder": "Ative o lembrete no início ou desative os avisos de eventos perdidos.",
+      "missed_requires_day0_reminder": "Ative o lembrete no próprio dia ou desative os avisos de eventos perdidos.",
+      "missed_requires_zero_reminders": "Cada tipo ativo exige um lembrete inicial.",
+      "start_in_list": "Remova o item e ative o lembrete no início acima da lista.",
+      "same_day_in_list": "Remova o item e ative o lembrete no próprio dia acima da lista.",
+      "invalid_pattern": "Expressão regular inválida: {error}.",
+      "pattern_matches_empty": "A expressão coincide com texto vazio e pode ocultar todos os eventos.",
+      "empty_search": "Preencha o texto a substituir ou remova o item."
+    }
+  },
+  "common": {
+    "default_reminder_before": "O evento «{event_name}» começa dentro de {event_date}.",
+    "default_reminder_start": "O evento «{event_name}» começa agora.",
+    "default_all_day_before": "O evento «{event_name}» é daqui a {event_date}.",
+    "default_all_day_start": "O evento «{event_name}» é hoje.",
+    "default_ongoing": "O evento «{event_name}» começou há {event_date}.",
+    "default_past": "O evento «{event_name}» terminou.",
+    "default_missed": "Não foi possível notificar {missed_by} sobre o evento «{event_name}».",
+    "test_notification_title": "Calendar NeverMiss Plus",
+    "test_notification_message": "Notificação de teste para {calendar_name}.",
+    "test_event_name": "Evento de teste",
+    "test_label_timed_before": "Eventos com horário: {duration} antes",
+    "test_label_timed_start": "Eventos com horário: no início",
+    "test_label_timed_after": "Eventos com horário: {duration} após o início",
+    "test_label_all_day_before": "Eventos de dia inteiro: {duration} antes",
+    "test_label_all_day_same_day": "Eventos de dia inteiro: no próprio dia",
+    "test_label_missed": "Aviso de evento perdido",
+    "test_label_back": "Voltar ao menu sem enviar"
+  },
+  "entity": {
+    "sensor": {
+      "pending": {
+        "name": "Lembretes pendentes"
+      },
+      "last_error": {
+        "name": "Último erro"
+      },
+      "last_success": {
+        "name": "Último lembrete enviado"
+      }
+    },
+    "binary_sensor": {
+      "send_problem": {
+        "name": "Problema de envio"
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_found": {
+      "message": "Nenhum perfil Calendar NeverMiss Plus tem o ID {entry_id}."
+    },
+    "entry_not_loaded": {
+      "message": "O perfil «{title}» não está carregado."
+    },
+    "nothing_to_resend": {
+      "message": "Não existe registo do lembrete para reenviar."
+    },
+    "storage_unreadable": {
+      "message": "Dados ({storage_key}) indisponíveis. O Home Assistant voltará a tentar."
+    },
+    "unsupported_storage_version": {
+      "message": "Dados ({storage_key}) de uma versão mais recente. Instale-a ou elimine os dados nas reparações."
+    }
+  },
+  "services": {
+    "run_now": {
+      "name": "Executar agora",
+      "description": "Ler o calendário e enviar já os lembretes devidos.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Perfil de avisos",
+          "description": "Selecione o perfil; vazio executa todos os perfis carregados."
+        }
+      }
+    },
+    "resend": {
+      "name": "Reenviar um lembrete",
+      "description": "Reenviar um lembrete se ainda estiver dentro do prazo.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Perfil de avisos",
+          "description": "Perfil que enviou o lembrete."
+        },
+        "event_key": {
+          "name": "Chave do evento",
+          "description": "Chave do evento nos atributos do sensor ou eventos do barramento."
+        },
+        "step_id": {
+          "name": "Lembrete",
+          "description": "Identificador, por exemplo o-15 ou d0."
+        },
+        "recipient": {
+          "name": "Destinatário",
+          "description": "Entidade notify; vazio corresponde a todos os destinatários."
+        }
+      }
+    },
+    "clear_queue": {
+      "name": "Limpar fila",
+      "description": "Remover lembretes e avisos pendentes sem os voltar a colocar na fila.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Perfil de avisos",
+          "description": "Perfil cuja fila será limpa."
+        }
+      }
+    },
+    "test_notification": {
+      "name": "Enviar notificação de teste",
+      "description": "Enviar teste a destinatários principais e de reserva fora da fila.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Perfil de avisos",
+          "description": "Perfil a testar."
+        }
+      }
+    }
+  },
+  "issues": {
+    "unsupported_storage_version": {
+      "title": "{title}: dados de uma versão mais recente",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Eliminar dados guardados",
+            "description": "O perfil «{title}» não pode iniciar: os dados ({storage_key}) foram escritos por uma versão mais recente. Instale-a ou elimine os dados. Perderá a fila, o histórico e os avisos; lembretes ainda válidos poderão ser reenviados."
+          }
+        },
+        "abort": {
+          "entry_not_found": "Este perfil já não existe.",
+          "not_in_error": "O perfil já iniciou; os dados foram mantidos."
+        }
+      }
+    }
+  },
+  "selector": {
+    "all_day_mode": {
+      "options": {
+        "ignore": "Ignorar",
+        "notify": "Notificar"
+      }
+    },
+    "all_day_reminders": {
+      "fields": {
+        "days": {
+          "name": "Dias antes",
+          "description": "De 1 a 7 dias antes, por exemplo 1d ou 2j; sem horas nem minutos."
+        },
+        "text": {
+          "name": "Texto",
+          "description": "Texto da mensagem com marcadores."
+        }
+      }
+    },
+    "reminders": {
+      "fields": {
+        "offset": {
+          "name": "Intervalo",
+          "description": "Intervalo desde o início, por exemplo -15min antes ou 2h depois; d/j, h, min."
+        },
+        "text": {
+          "name": "Texto",
+          "description": "Texto da mensagem com marcadores."
+        }
+      }
+    },
+    "replacements": {
+      "fields": {
+        "search": {
+          "name": "Texto a substituir",
+          "description": "Pesquisa no título sem distinção de maiúsculas; espaços nas extremidades contam."
+        },
+        "replace": {
+          "name": "Substituir por",
+          "description": "Deixe vazio para remover texto."
+        }
+      }
+    },
+    "timed_mode": {
+      "options": {
+        "ignore": "Ignorar",
+        "notify": "Notificar"
+      }
+    }
+  }
+}

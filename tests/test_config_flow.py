@@ -1648,3 +1648,26 @@ async def test_options_hide_and_replace_emptied_pages_clear_the_lists(hass: Home
     assert entry.options["hidden_words"] == []
     assert entry.options["hidden_pattern"] == ""
     assert entry.options["replacements"] == []
+
+
+@pytest.mark.usefixtures("freezer", "calendar", "notify")
+async def test_multiple_title_profiles(hass: HomeAssistant) -> None:
+    """Different title patterns can watch the same calendar; invalid and duplicate patterns are rejected."""
+    values = {"calendar_entity": CALENDAR, "recipients": ["notify.alice"]}
+    for pattern in ("dentist|дантист", "sport"):
+        result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {**values, "include_pattern": pattern}
+        )
+        assert result["type"] is FlowResultType.CREATE_ENTRY
+        assert result["data"]["include_pattern"] == pattern
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {**values, "include_pattern": "["})
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"include_pattern": "invalid_include_pattern"}
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {**values, "include_pattern": "sport"}
+    )
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert len(hass.config_entries.async_entries(DOMAIN)) == 2

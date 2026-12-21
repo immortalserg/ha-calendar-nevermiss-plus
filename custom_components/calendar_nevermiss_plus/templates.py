@@ -156,11 +156,24 @@ def _day_unit(count: int, lang: str) -> str:
         lang (str): The language of Home Assistant.
 
     Returns:
-        str: ``jour``/``jours`` in French, ``day``/``days`` otherwise.
+        str: The localized day unit.
 
     """
     if _is_french(lang):
         return "jours" if count >= 2 else "jour"
+    code = lang.lower().replace("_", "-").split("-")[0]
+    if code in {"ru", "uk"}:
+        return "дн."
+    if code == "de":
+        return "Tag" if count == 1 else "Tage"
+    if code == "lb":
+        return "Dag" if count == 1 else "Deeg"
+    if code == "pt":
+        return "dia" if count == 1 else "dias"
+    if code == "it":
+        return "giorno" if count == 1 else "giorni"
+    if code == "es":
+        return "día" if count == 1 else "días"
     return "days" if count != 1 else "day"
 
 
@@ -169,7 +182,7 @@ def humanize_days(days: int, lang: str) -> str:
 
     Args:
         days (int): The number of days; a negative number is taken as 0.
-        lang (str): The language of Home Assistant; French when it starts with ``fr``, English otherwise.
+        lang (str): The language of Home Assistant; the configured locale, with English as fallback.
 
     Returns:
         str: For example ``0 jour``, ``1 jour``, ``2 jours`` or ``2 days``.
@@ -184,24 +197,26 @@ def humanize_minutes(minutes: int, lang: str) -> str:
 
     Args:
         minutes (int): The duration; a negative number is taken as 0.
-        lang (str): The language of Home Assistant; French when it starts with ``fr``, English otherwise.
+        lang (str): The language of Home Assistant; the configured locale, with English as fallback.
 
     Returns:
         str: For example ``15 min``, ``1 h 30`` (French) / ``1 h 30 min`` (English), ``2 jours`` or ``1 day 3 h``.
 
     """
     minutes = max(0, minutes)
+    code = lang.lower().replace("_", "-").split("-")[0]
+    minute_unit, hour_unit = ("мин", "ч") if code == "ru" else ("хв", "год") if code == "uk" else ("min", "h")
     if minutes < MINUTES_PER_HOUR:
-        return f"{minutes} min"
+        return f"{minutes} {minute_unit}"
     if minutes < MINUTES_PER_DAY:
         hours, rest = divmod(minutes, MINUTES_PER_HOUR)
         if rest == 0:
-            return f"{hours} h"
-        return f"{hours} h {rest}" if _is_french(lang) else f"{hours} h {rest} min"
+            return f"{hours} {hour_unit}"
+        return f"{hours} h {rest}" if _is_french(lang) else f"{hours} {hour_unit} {rest} {minute_unit}"
     days, rest = divmod(minutes, MINUTES_PER_DAY)
     text = f"{days} {_day_unit(days, lang)}"
     hours = rest // MINUTES_PER_HOUR
-    return f"{text} {hours} h" if hours else text
+    return f"{text} {hours} {hour_unit}" if hours else text
 
 
 def format_when(value: datetime, all_day: bool, tz: tzinfo, lang: str) -> str:
@@ -211,14 +226,19 @@ def format_when(value: datetime, all_day: bool, tz: tzinfo, lang: str) -> str:
         value (datetime): An aware datetime.
         all_day (bool): True to write the date only.
         tz (tzinfo): The time zone of Home Assistant.
-        lang (str): The language of Home Assistant; French when it starts with ``fr``, English otherwise.
+        lang (str): The language of Home Assistant; the configured locale, with English as fallback.
 
     Returns:
-        str: ``DD/MM/YYYY HH:MM`` (French) or ``YYYY-MM-DD HH:MM`` (English); without the time when ``all_day``.
+        str: The localized date and time; without the time when ``all_day``.
 
     """
     local = value.astimezone(tz)
     if _is_french(lang):
+        return local.strftime("%d/%m/%Y" if all_day else "%d/%m/%Y %H:%M")
+    code = lang.lower().replace("_", "-").split("-")[0]
+    if code in {"de", "lb", "ru", "uk"}:
+        return local.strftime("%d.%m.%Y" if all_day else "%d.%m.%Y %H:%M")
+    if code in {"pt", "it", "es"}:
         return local.strftime("%d/%m/%Y" if all_day else "%d/%m/%Y %H:%M")
     return local.strftime("%Y-%m-%d" if all_day else "%Y-%m-%d %H:%M")
 

@@ -58,7 +58,7 @@ LOADERS = [
 
 
 @pytest.mark.parametrize(("loader", "fields", "missing"), LOADERS)
-@pytest.mark.parametrize("language", ["en", "fr", "de"])
+@pytest.mark.parametrize("language", ["en", "fr", "de", "ru", "uk", "lb", "pt", "it", "es", "nl"])
 async def test_load_gives_the_texts_of_the_language_with_english_as_fallback(
     hass: HomeAssistant,
     caplog: pytest.LogCaptureFixture,
@@ -69,7 +69,7 @@ async def test_load_gives_the_texts_of_the_language_with_english_as_fallback(
 ) -> None:
     """Each field is the text of the file of the language of Home Assistant (English for an unknown one); nothing is logged."""
     hass.config.language = language
-    expected = load_common("en" if language == "de" else language)
+    expected = load_common("en" if language == "nl" else language)
 
     with caplog.at_level(logging.WARNING, logger=i18n.__name__):
         loaded = await loader(hass)  # type: ignore[operator]
